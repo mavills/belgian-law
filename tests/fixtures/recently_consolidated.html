@@ -1,0 +1,1541 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="iso-8859-1" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/img_2024/logos/justitie_favicon.svg"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Justel databank</title>
+    <script type="module" crossorigin src="/css_2024/article.js"></script>
+    <script type="module" crossorigin src="/css_2024/index.js"></script>
+    <link rel="stylesheet" crossorigin href="/css_2024/index.css">
+    <link rel="stylesheet" crossorigin href="/css_2024/article.css">
+   </head>
+  <body>
+    <div class="page">
+      <!-- Dit is sectie voor top navigatie, taal en andere diensten -->
+      <div class="page__wrapper page__wrapper--tools no-print">
+        <div class="page__section page__section--tools">
+          <nav>
+            <ul>
+              <li class="nav-language-item">
+                <a href="summary.pl?language=nl&type=cons&sort=date_upd&view_numac=" class="nav__language-button active">NL</a>
+              </li>
+              <li class="nav-language-item">
+                <a href="summary.pl?language=fr&type=cons&sort=date_upd&view_numac=" class="nav__language-button ">FR</a>
+              </li>
+              <li class="nav-language-item">
+                <a href="summary.pl?language=de&type=cons&sort=date_upd&view_numac=" class="nav__language-button ">DE</a>
+              </li>
+            </ul>
+          </nav>
+          <div>
+            <small class="nav__federalheader__link"
+              >Andere informatie en diensten van de overheid:
+              <a href="https://www.belgium.be/nl">www.belgium.be</a> 
+              </small>
+              <a href="https://www.belgium.be/nl">
+              <img src="/img_2024/logos/logo-be_black.svg"
+              alt="Logo of the Belgian Federal Authorities"
+              class="nav__federalheader__logo"
+            />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dit is sectie voor logo en menu -->
+      <div class="page__wrapper page__wrapper--header no-print">
+        <header class="page__section page__section--header">
+          <div class="justice-logo">
+            <a href="https://justice.belgium.be/nl" title="Return to the Federale Overheidsdienst Justitie homepage" rel="home">
+              <img
+                src="/img_2024/logos/fod-nl.svg"
+                class="site-name"
+                alt="Return to the Federale Overheidsdienst Justitie homepage"
+                width="168"
+                height="36"
+              />
+            </a>
+          </div>
+          <button
+            id="headerCollapsibleButton"
+            type="button"
+            class="button button--toggler close"
+            aria-controls="headerCollapsible"
+            aria-expanded="false"
+            style="cursor: pointer"
+          >
+            <span class="label">Menu</span>
+            <span class="menu-icon"></span>
+          </button>
+          <div class="region region--header-collapsible" id="headerCollapsible">
+            <nav
+              id="block-header"
+              aria-label="Header"
+              class="block block--menu block--menu--header block--region-header-collapsible"
+            >
+              <div class="block__content">
+                <ul class="menu menu-level-0">
+                  <li class="menu-item">
+                    <a href="/cgi/welcome.pl?language=nl">Belgisch Staatsblad</a>
+                  </li>
+
+                  <li class="menu-item menu-item--collapsed">
+                    <a href="/cgi_tsv_pub/welcome.pl?language=nl">Bijlage van de<br> Rechtspersonen</a>
+                  </li>
+                  <li class="menu-item menu-item--collapsed">
+                    <a href="welcome.pl?language=nl&view_numac=">Justel <br>databank</a>
+                  </li>
+                 <li class="menu-item menu-item--collapsed">
+                    <a href="/cgi/faq.pl?language=nl">FAQ</a>
+                  </li>
+                </ul>
+              </div>
+            </nav>
+          </div>
+        </header>
+      </div>
+
+<!-- Dit is sectie voor breadcrumbs -->
+       <div class="page__wrapper page__wrapper--breadcrumb no-print">
+         <div class="page__section page__section--breadcrumb">
+           <div
+             id="block-justice-theme-breadcrumbs"
+             class="block block--system block--system--justice-theme-breadcrumbs block--system--breadcrumb"
+           >
+             <div class="block__content">
+               <nav class="breadcrumb" aria-label="Kruimelpad">
+                 <ol>
+                   <li><a href="https://www.ejustice.just.fgov.be/cgi/welcome.pl?language=nl" title="Home" class="item">Home</a></li>
+                   <li>
+                     <span class="item"><a href="welcome.pl?language=nl&view_numac=" title="Justel databank">Justel databank</a></span>
+                   </li>
+                   <li>
+                     <span class="item">Recente wijzigingen</span>
+                   </li>
+                 </ol>
+               </nav>
+             </div>
+           </div>
+         </div>
+       </div>
+  <!-- Dit is sectie voor titel  -->
+  <link rel="stylesheet" crossorigin href="/css_2024/justelChanges.css">
+      <div class="page__wrapper page__wrapper--top">
+        <div class="page__section page__section--top with-editions">
+          <h1 class="page__title">
+            <span>Recente consolidaties</span>
+          </h1>
+        </div>
+      </div>
+ <!-- Dit is sectie voor content -->
+ 
+    <div class="page__wrapper page__wrapper--content">
+      <div class="page__section page__section--content">
+        <main class="page__inner page__inner--content" role="main">
+          <div class="list-content">
+            <div popover id="sidenav-popover" class="mobile-side-bar no-print">
+             <div>
+              
+                <div class="type-buttons">
+                  <a class="type-button  active" href="summary.pl?language=nl&type=cons&sort=date_upd&view_numac=">Recente consolidaties</a>
+                  <a class="type-button " href="summary.pl?language=nl&type=pub&sort=date_upd&view_numac=">Recente wetgeving</a>
+                  <a class="type-button " href="summary.pl?language=nl&type=abro&sort=date_upd&view_numac=">Recente opheffingen</a>
+                </div>
+
+
+                 <div class="type-buttons">
+                  <a class="type-button  active" href="summary.pl?language=nl&type=cons&sort=date_upd&view_numac=">Datum van consolidatie</a>
+                  <a class="type-button " href="summary.pl?language=nl&type=cons&sort=dt&view_numac=">Juridische aard</a>
+                  <a class="type-button " href="summary.pl?language=nl&type=cons&sort=bron&view_numac=">Departement</a>
+                  <a class="type-button " href="summary.pl?language=nl&type=cons&sort=dd&view_numac=">Afkondigingsdatum</a>
+                </div>
+
+                <!-- <button class="back-to-top-button">Naar boven</button> -->
+            </div>
+              </div>
+   <button popovertarget="sidenav-popover" class="side-bar-mobile-button no-print">
+              </button>        
+<div class="list-side-bar">
+<div>
+  <div class="type-buttons">
+      <a class="type-button  active" href="summary.pl?language=nl&type=cons&sort=date_upd&view_numac=">Recente consolidaties</a>
+      <a class="type-button " href="summary.pl?language=nl&type=pub&sort=date_upd&view_numac=">Recente wetgeving</a>
+      <a class="type-button " href="summary.pl?language=nl&type=abro&sort=date_upd&view_numac=">Recente opheffingen</a>
+  </div>
+  <div class="type-buttons">
+      <a class="type-button  active" href="summary.pl?language=nl&type=cons&sort=date_upd&view_numac=">Datum van consolidatie</a>
+      <a class="type-button " href="summary.pl?language=nl&type=cons&sort=dt&view_numac=">Juridische aard</a>
+      <a class="type-button " href="summary.pl?language=nl&type=cons&sort=bron&view_numac=">Departement</a>
+      <a class="type-button " href="summary.pl?language=nl&type=cons&sort=dd&view_numac=">Afkondigingsdatum</a>
+  </div>
+</div>
+        <!-- <button class="back-to-top-button side-bar--item">Naar boven</button> -->
+</div>
+<div class="list">
+<div id="list-title-1">
+<h2 class="list-title" id="list-link-1">27&nbsp;maart&nbsp;2026</h2>
+<A name="SUM1"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2011072032&2011072032=1&view_numac=" class="list-item--title">20 juli 2011. - Besluit van de Waalse Regering betreffende havenstaatcontrole.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2011072032&2011072032=1&view_numac=" class="button  button-outlined read-more">
+                       2011072032
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM2"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2001072046&2001072046=2&view_numac=" class="list-item--title">20 juli 2001. - Koninklijk besluit houdende algemeen reglement op de bescherming van de bevolking, van de werknemers en het leefmilieu tegen het gevaar van de ioniserende stralingen .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2001072046&2001072046=2&view_numac=" class="button  button-outlined read-more">
+                       2001072046
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM3"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2012071706&2012071706=3&view_numac=" class="list-item--title">17 juli 2012. -  Koninklijk besluit van 17 juli 2012 betreffende de dekking van de werkingskosten van de Nationale Bank van België verbonden aan het toezicht op financiële instellingen en aan haar taken als afwikkelingsautoriteit, tot uitvoering van artikelen 8, § 4, 12bis, § 4, en 12ter, § 2, van de wet van 22 februari 1998 tot vaststelling van het organiek statuut van de Nationale Bank van België .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2012071706&2012071706=3&view_numac=" class="button  button-outlined read-more">
+                       2012071706
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM4"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2006011361&2006011361=4&view_numac=" class="list-item--title">13 januari 2006. - Besluit van de Vlaamse Regering houdende vaststelling van de rechtspositie van het personeel van de diensten van de Vlaamse overheid. (aangehaald als : Vlaams personeelsstatuut) .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2006011361&2006011361=4&view_numac=" class="button  button-outlined read-more">
+                       2006011361
+                     </a>
+                   </div>
+                 </div>
+ </div>
+<div class="list">
+<div id="list-title-1">
+<h2 class="list-title" id="list-link-1">26&nbsp;maart&nbsp;2026</h2>
+<A name="SUM5"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2015120932&2015120932=5&view_numac=" class="list-item--title">9 december 2015. - Besluit van de Voorzitter van het Directiecomité van 9 december 2015 tot oprichting van de P Centra binnen de Administratie Particulieren van de Algemene Administratie van de Fiscaliteit en tot vaststelling van hun zetel en hun materiële en territoriale bevoegdheid  .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2015120932&2015120932=5&view_numac=" class="button  button-outlined read-more">
+                       2015120932
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM6"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1995091233&1995091233=6&view_numac=" class="list-item--title">12 september 1995. - Besluit van de Regering van de Franse Gemeenschap van 12 september 1995 tot regeling van de terbeschikkingstelling wegens ontstentenis van betrekking, de reaffectatie en de wachtweddetoelage in het gesubsidieerd vrij Volwassenenonderwijs (VERTALING).
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1995091233&1995091233=6&view_numac=" class="button  button-outlined read-more">
+                       1995091233
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM7"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2015051006&2015051006=7&view_numac=" class="list-item--title">10 mei 2015. - Gecoördineerde wet betreffende de uitoefening van de gezondheidszorgberoepen    .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2015051006&2015051006=7&view_numac=" class="button  button-outlined read-more">
+                       2015051006
+                     </a>
+                   </div>
+                 </div>
+ </div>
+<div class="list">
+<div id="list-title-1">
+<h2 class="list-title" id="list-link-1">25&nbsp;maart&nbsp;2026</h2>
+<A name="SUM8"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2002030832&2002030832=8&view_numac=" class="list-item--title">8 maart 2002. - Koninklijk besluit houdende oprichting van de Federale Overheidsdienst Buitenlandse Zaken, Buitenlandse Handel en Ontwikkelingssamenwerking.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2002030832&2002030832=8&view_numac=" class="button  button-outlined read-more">
+                       2002030832
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM9"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2015030507&2015030507=9&view_numac=" class="list-item--title">5 maart 2015. - Koninklijk besluit houdende de organisatie van de Federale Overheidsdienst Buitenlandse Zaken, Buitenlandse Handel en Ontwikkelingssamenwerking.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2015030507&2015030507=9&view_numac=" class="button  button-outlined read-more">
+                       2015030507
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM10"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2018113016&2018113016=10&view_numac=" class="list-item--title">30 november 2018. - Besluit van de Vlaamse Regering houdende de uitvoering van het decreet van 18 mei 2018 houdende de Vlaamse sociale bescherming  .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2018113016&2018113016=10&view_numac=" class="button  button-outlined read-more">
+                       2018113016
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM11"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2013121911&2013121911=11&view_numac=" class="list-item--title">19 december 2013. - Besluit van de Waalse Regering tot indeling van de parkeerplaatsen die langs de autosnelwegen liggen.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2013121911&2013121911=11&view_numac=" class="button  button-outlined read-more">
+                       2013121911
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM12"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=20240516A4&20240516A4=12&view_numac=" class="list-item--title">16 mei 2024. - Waalse Toerismewetboek (Reglementaire bepalingen)  .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=20240516A4&20240516A4=12&view_numac=" class="button  button-outlined read-more">
+                       20240516A4
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM13"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2016101406&2016101406=13&view_numac=" class="list-item--title">14 oktober 2016. - Besluit van de Vlaamse Regering houdende de voorwaarden van de vaststelling, de uitbetaling en de terugvordering van de subsidies van de zorgkassen in het kader van de Vlaamse sociale bescherming.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2016101406&2016101406=13&view_numac=" class="button  button-outlined read-more">
+                       2016101406
+                     </a>
+                   </div>
+                 </div>
+ </div>
+<div class="list">
+<div id="list-title-1">
+<h2 class="list-title" id="list-link-1">24&nbsp;maart&nbsp;2026</h2>
+<A name="SUM14"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2009050827&2009050827=14&view_numac=" class="list-item--title">8 mei 2009. - Decreet houdende algemene bepalingen betreffende het energiebeleid (aangehaald als het Energiedecreet) .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2009050827&2009050827=14&view_numac=" class="button  button-outlined read-more">
+                       2009050827
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM15"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2020020412&2020020412=15&view_numac=" class="list-item--title">4 februari 2020. - Koninklijk besluit tot instelling van veiligheidszones in de zeegebieden onder Belgische rechtsbevoegdheid.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2020020412&2020020412=15&view_numac=" class="button  button-outlined read-more">
+                       2020020412
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM16"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2022050301&2022050301=16&view_numac=" class="list-item--title">3 mei 2022. - Ministerieel besluit tot aanduiding van een schutkring in functie van wolvenschade.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2022050301&2022050301=16&view_numac=" class="button  button-outlined read-more">
+                       2022050301
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM17"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1987080336&1987080336=17&view_numac=" class="list-item--title">3 augustus 1987. - Koninklijk besluit waarbij de nodige frequenties ter beschikking van het "Belgisches Rundfunk- und Fernsehzentrum der Deutschsprachtigen Gemeinschaft" worden gesteld.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1987080336&1987080336=17&view_numac=" class="button  button-outlined read-more">
+                       1987080336
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM18"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2024032410&2024032410=18&view_numac=" class="list-item--title">24 maart 2024. - Koninklijk besluit tot vaststelling van de voorwaarden waaronder het Verzekeringscomité overeenkomsten kan sluiten met toepassing van artikel 56, § 2, eerste lid, 1°, van de wet betreffende de verplichte verzekering voor geneeskundige verzorging en uitkeringen, gecoördineerd op 14 juli 1994, voor de tegemoetkoming in de kosten van een behandeling met hadrontherapie.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2024032410&2024032410=18&view_numac=" class="button  button-outlined read-more">
+                       2024032410
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM19"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2009072002&2009072002=19&view_numac=" class="list-item--title">20 juli 2009. - Besluit van de Regering tot terbeschikkingstelling van FM-radiofrequenties aan publiekrechtelijke radio-omroepen en tot wijziging van het besluit van de Regering van 18 maart 2004 tot vastlegging van een frequentieplan voor de klankradio-omroep in frequentiemodulatie.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2009072002&2009072002=19&view_numac=" class="button  button-outlined read-more">
+                       2009072002
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM20"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2004031858&2004031858=20&view_numac=" class="list-item--title">18 maart 2004. - Besluit van de Regering tot vastlegging van een frequentieplan voor de klankradio-omroep in frequentiemodulatie (VERTALING) .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2004031858&2004031858=20&view_numac=" class="button  button-outlined read-more">
+                       2004031858
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM21"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2017041807&2017041807=21&view_numac=" class="list-item--title">18 april 2017. - Wet houdende hervorming van de fianciering van de sociale zekerheid.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2017041807&2017041807=21&view_numac=" class="button  button-outlined read-more">
+                       2017041807
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM22"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2001041230&2001041230=22&view_numac=" class="list-item--title">12 april 2001. - Decreet betreffende de organisatie van de gewestelijke elektriciteitsmarkt. (VERTALING) .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2001041230&2001041230=22&view_numac=" class="button  button-outlined read-more">
+                       2001041230
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM23"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2025091004&2025091004=23&view_numac=" class="list-item--title">10 september 2025. - Ministerieel besluit tot wijziging van het ministerieel besluit van 3 mei 2022 tot aanduiding van een schutkring in functie van wolvenschade, wat betreft de schutkring Limburg.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2025091004&2025091004=23&view_numac=" class="button  button-outlined read-more">
+                       2025091004
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM24"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2004090151&2004090151=24&view_numac=" class="list-item--title">1 september 2004. - Koninklijk besluit betreffende de voorwaarden en de toekenningsprocedure van concessies voor de exploratie en de exploitatie van de minerale en andere niet-levende rijkdommen in de territoriale zee en op het continentaal plat  .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2004090151&2004090151=24&view_numac=" class="button  button-outlined read-more">
+                       2004090151
+                     </a>
+                   </div>
+                 </div>
+ </div>
+<div class="list">
+<div id="list-title-1">
+<h2 class="list-title" id="list-link-1">23&nbsp;maart&nbsp;2026</h2>
+<A name="SUM25"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2014050913&2014050913=25&view_numac=" class="list-item--title">9 mei 2014. - Besluit van de Vlaamse Regering houdende de procedures voor de aanvraag en de toekenning van de vergunning en de subsidies voor gezinsopvang en groepsopvang van baby's en peuters (Aangehaald als : Procedurebesluit).
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2014050913&2014050913=25&view_numac=" class="button  button-outlined read-more">
+                       2014050913
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM26"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2018022330&2018022330=26&view_numac=" class="list-item--title">23 februari 2018. - Besluit van de Vlaamse Regering houdende toekenning van een subsidie aan het ondersteuningsnetwerk kinderopvang () .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2018022330&2018022330=26&view_numac=" class="button  button-outlined read-more">
+                       2018022330
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM27"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2019022214&2019022214=27&view_numac=" class="list-item--title">22 februari 2019. - Besluit van de Vlaamse Regering houdende de toekenning van een subsidie aan pools gezinsopvang ().
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2019022214&2019022214=27&view_numac=" class="button  button-outlined read-more">
+                       2019022214
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM28"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2013022215&2013022215=28&view_numac=" class="list-item--title">22 februari 2013. - Besluit van de Vlaamse Regering betreffende rechtstreeks toegankelijke hulp voor personen met een handicap.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2013022215&2013022215=28&view_numac=" class="button  button-outlined read-more">
+                       2013022215
+                     </a>
+                   </div>
+                 </div>
+ </div>
+<div class="list">
+<div id="list-title-1">
+<h2 class="list-title" id="list-link-1">20&nbsp;maart&nbsp;2026</h2>
+<A name="SUM29"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2011090928&2011090928=29&view_numac=" class="list-item--title">9 september 2011. - Besluit van de Vlaamse Regering betreffende de loopbaanonderbreking van de personeelsleden van het onderwijs en de centra voor leerlingenbegeleiding.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2011090928&2011090928=29&view_numac=" class="button  button-outlined read-more">
+                       2011090928
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM30"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2011040816&2011040816=30&view_numac=" class="list-item--title">8 april 2011. - Besluit van de Vlaamse Regering houdende bepalingen van rechten en plichten van de exploitanten van een openbaar waterdistributienetwerk en hun klanten met betrekking tot de levering van water bestemd voor menselijke consumptie, de uitvoering van de saneringsverplichting de niet-aangesloten binneninstallatie en installaties voor tweedecircuitwater in onroerende goederen die niet aangesloten zijn of worden op het openbaar waterdistributienetwerk, en het algemeen waterverkoopreglement.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2011040816&2011040816=30&view_numac=" class="button  button-outlined read-more">
+                       2011040816
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM31"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2018070623&2018070623=31&view_numac=" class="list-item--title">6 juli 2018. - Decreet betreffende de overname van de sectoren psychiatrische verzorgingstehuizen, initiatieven van beschut wonen, revalidatieovereenkomsten, revalidatieziekenhuizen en multidisciplinaire begeleidingsequipes voor palliatieve verzorging.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2018070623&2018070623=31&view_numac=" class="button  button-outlined read-more">
+                       2018070623
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM32"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2016090501&2016090501=32&view_numac=" class="list-item--title">5 september 2016. - Agentschap Wonen-Vlaanderen - Besluit van de administrateur-generaal houdende de organisatie van het intern verzelfstandigd agentschap Wonen-Vlaanderen en houdende delegatie van bevoegdheden aan personeelsleden van het agentschap  .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2016090501&2016090501=32&view_numac=" class="button  button-outlined read-more">
+                       2016090501
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM33"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2024040439&2024040439=33&view_numac=" class="list-item--title">4 april 2024. - Decreet inzake de subsidiëring van de professionele sectoren van de Talen, de Letteren en het Boek.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2024040439&2024040439=33&view_numac=" class="button  button-outlined read-more">
+                       2024040439
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM34"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2019032816&2019032816=34&view_numac=" class="list-item--title">28 maart 2019. - Decreet betreffende het nieuwe beheerskader inzake cultuur.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2019032816&2019032816=34&view_numac=" class="button  button-outlined read-more">
+                       2019032816
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM35"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2014062503&2014062503=35&view_numac=" class="list-item--title">25 juni 2014. - Koninklijk besluit tot vaststelling van de procedures, termijnen en voorwaarden inzake de tegemoetkoming van de verplichte verzekering voor geneeskundige verzorging en uitkeringen in de kosten van implantaten en invasieve medische hulpmiddelen.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2014062503&2014062503=35&view_numac=" class="button  button-outlined read-more">
+                       2014062503
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM36"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2021092413&2021092413=36&view_numac=" class="list-item--title">24 september 2021. - Besluit van de Vlaamse Regering tot regeling van de bestaande subsidies buitenschoolse opvang en de bijbehorende voorwaarden gedurende een overgangsperiode en tot wijziging van artikel 1, 2 en 3 van het besluit van de Vlaamse Regering van 15 juli 2016 betreffende subsidiëring van projecten vanuit het vroegere Fonds voor Collectieve Uitrustingen en Diensten en voor personeelsleden met een gewezen gescostatuut. (Overgangsbesluit subsidies buitenschoolse opvang van 24 september 2021).
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2021092413&2021092413=36&view_numac=" class="button  button-outlined read-more">
+                       2021092413
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM37"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2013112233&2013112233=37&view_numac=" class="list-item--title">22 november 2013. - Besluit van de Vlaamse Regering houdende de vergunningsvoorwaarden en het kwaliteitsbeleid voor gezinsopvang en groepsopvang van baby's en peuters (als: Vergunningsbesluit van 22 november 2013) .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2013112233&2013112233=37&view_numac=" class="button  button-outlined read-more">
+                       2013112233
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM38"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2013112232&2013112232=38&view_numac=" class="list-item--title">22 november 2013. - Besluit van de Vlaamse Regering houdende de subsidies en de eraan gekoppelde voorwaarden voor de realisatie van specifieke dienstverlening door gezinsopvang en groepsopvang van baby's en peuters (aangehaald als : Subsidiebesluit).
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2013112232&2013112232=38&view_numac=" class="button  button-outlined read-more">
+                       2013112232
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM39"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2021031916&2021031916=39&view_numac=" class="list-item--title">19 maart 2021. - Besluit van de Vlaamse Regering over de vergoeding voor de opvang van in beslag genomen dieren, de subsidiëring van de erkende dierenasielen en het verhalen op de verantwoordelijke van de kosten voor inbeslagname van dieren.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2021031916&2021031916=39&view_numac=" class="button  button-outlined read-more">
+                       2021031916
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM40"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2016021914&2016021914=40&view_numac=" class="list-item--title">19 februari 2016. - Besluit van de Vlaamse Regering betreffende de bescherming van dieren bij het slachten of doden.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2016021914&2016021914=40&view_numac=" class="button  button-outlined read-more">
+                       2016021914
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM41"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2021121746&2021121746=41&view_numac=" class="list-item--title">17 december 2021. - Besluit van de Vlaamse Regering over de laadinfrastructuur voor elektrische voertuigen.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2021121746&2021121746=41&view_numac=" class="button  button-outlined read-more">
+                       2021121746
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM42"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2024071603&2024071603=42&view_numac=" class="list-item--title">16 juli 2024. - Besluit van de Regering van de Franse Gemeenschap tot vaststelling van de verdeling van de bevoegdheden onder de ministers en tot regeling van de ondertekening van de akten van de Regering.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2024071603&2024071603=42&view_numac=" class="button  button-outlined read-more">
+                       2024071603
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM43"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2010071526&2010071526=43&view_numac=" class="list-item--title">15 juli 2010. - Besluit van de Waalse Regering van 15 juni 2010 betreffende de beoordeling en het beheer van de luchtkwaliteit.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2010071526&2010071526=43&view_numac=" class="button  button-outlined read-more">
+                       2010071526
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM44"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2019021521&2019021521=44&view_numac=" class="list-item--title">15 februari 2019. - Decreet betreffende de woonzorg (aangehaald als : Woonzorgdecreet van 15 februari 2019).
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2019021521&2019021521=44&view_numac=" class="button  button-outlined read-more">
+                       2019021521
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM45"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1991121250&1991121250=45&view_numac=" class="list-item--title">12 december 1991. - Ordonnantie houdende oprichting van begrotingsfondsen.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1991121250&1991121250=45&view_numac=" class="button  button-outlined read-more">
+                       1991121250
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM46"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2005111033&2005111033=46&view_numac=" class="list-item--title">10 november 2005. - Koninklijk besluit betreffende retributies bepaald bij artikel 5 van de wet van 9 december 2004 houdende de financiering van het Federaal Agentschap voor de Veiligheid van de Voedselketen.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2005111033&2005111033=46&view_numac=" class="button  button-outlined read-more">
+                       2005111033
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM47"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2018020122&2018020122=47&view_numac=" class="list-item--title">1 februari 2018. - Koninklijk besluit tot vaststelling van de procedures, termijnen en voorwaarden inzake de tegemoetkoming van de verplichte verzekering voor geneeskundige verzorging en uitkeringen in de kosten van farmaceutische specialiteiten .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2018020122&2018020122=47&view_numac=" class="button  button-outlined read-more">
+                       2018020122
+                     </a>
+                   </div>
+                 </div>
+ </div>
+<div class="list">
+<div id="list-title-1">
+<h2 class="list-title" id="list-link-1">19&nbsp;maart&nbsp;2026</h2>
+<A name="SUM48"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2023073110&2023073110=48&view_numac=" class="list-item--title">31 juli 2023. - Wet tot uitvoering van het afsprakenkader in het kader van de interprofessionele onderhandelingen voor de periode 2023-2024.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2023073110&2023073110=48&view_numac=" class="button  button-outlined read-more">
+                       2023073110
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM49"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2021042801&2021042801=49&view_numac=" class="list-item--title">28 april 2021. - Koninklijk besluit tot vaststelling van de parameters waarmee het volume aan te kopen capaciteit wordt bepaald, inclusief hun berekeningsmethode, en van de andere parameters die nodig zijn voor de organisatie van de veilingen, alsook de methode en voorwaarden tot het verkrijgen van individuele uitzonderingen op de toepassing van de intermediaire prijslimiet(en) in het kader van het capaciteitsvergoedingsmechanisme   .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2021042801&2021042801=49&view_numac=" class="button  button-outlined read-more">
+                       2021042801
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM50"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1981062331&1981062331=50&view_numac=" class="list-item--title">23 juni 1981. - Koninklijk besluit houdende maatregelen tot vergemakkelijking van de daadwerkelijke uitoefening van het recht van vestiging en het vrij verrichten van diensten van dierenartsen.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1981062331&1981062331=50&view_numac=" class="button  button-outlined read-more">
+                       1981062331
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM51"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2018051815&2018051815=51&view_numac=" class="list-item--title">18 mei 2018. - Decreet houdende de Vlaamse sociale bescherming .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2018051815&2018051815=51&view_numac=" class="button  button-outlined read-more">
+                       2018051815
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM52"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1994041536&1994041536=52&view_numac=" class="list-item--title">15 april 1994. - Wet betreffende de bescherming van de bevolking en van het leefmilieu tegen de uit ioniserende stralingen voortspruitende gevaren en betreffende het Federaal Agentschap voor Nucleaire Controle .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1994041536&1994041536=52&view_numac=" class="button  button-outlined read-more">
+                       1994041536
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM53"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2023061407&2023061407=53&view_numac=" class="list-item--title">14 juni 2023. - Ministerieel besluit tot het verlenen van subsidies voor beheerovereenkomsten die worden gefinancierd via het Europees Landbouwfonds voor Plattelandsontwikkeling.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2023061407&2023061407=53&view_numac=" class="button  button-outlined read-more">
+                       2023061407
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM54"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2019041312&2019041312=54&view_numac=" class="list-item--title">13 april 2019. - Wetboek van de minnelijke en gedwongen invordering van fiscale en niet-fiscale schuldvorderingen.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2019041312&2019041312=54&view_numac=" class="button  button-outlined read-more">
+                       2019041312
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM55"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2024051211&2024051211=55&view_numac=" class="list-item--title">12 mei 2024. - Wet houdende diverse fiscale bepalingen.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2024051211&2024051211=55&view_numac=" class="button  button-outlined read-more">
+                       2024051211
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM56"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2023051212&2023051212=56&view_numac=" class="list-item--title">12 mei 2023. - Besluit van de Vlaamse Regering tot het verlenen van subsidies voor beheerovereenkomsten die worden gefinancierd via het Europees Landbouwfonds voor plattelandsontwikkeling.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2023051212&2023051212=56&view_numac=" class="button  button-outlined read-more">
+                       2023051212
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM57"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2016051105&2016051105=57&view_numac=" class="list-item--title">11 mei 2016. - Besluit van de Regering van de Franse Gemeenschap betreffende de attesten, verslagen, getuigschriften en brevetten uitgereikt tijdens de secundaire studies met volledig leerplan.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2016051105&2016051105=57&view_numac=" class="button  button-outlined read-more">
+                       2016051105
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM58"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2024101004&2024101004=58&view_numac=" class="list-item--title">10 oktober 2024. - Besluit van de Waalse Regering tot vaststelling van de verdeling van de ministeriële bevoegdheden en tot regeling van de werking van de Regering .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2024101004&2024101004=58&view_numac=" class="button  button-outlined read-more">
+                       2024101004
+                     </a>
+                   </div>
+                 </div>
+ </div>
+<div class="list">
+<div id="list-title-1">
+<h2 class="list-title" id="list-link-1">18&nbsp;maart&nbsp;2026</h2>
+<A name="SUM59"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1995030743&1995030743=59&view_numac=" class="list-item--title">7 maart 1995. - KONINKLIJK BESLUIT betreffende het opzetten en de exploitatie van GSM-mobilofonienetten  .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1995030743&1995030743=59&view_numac=" class="button  button-outlined read-more">
+                       1995030743
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM60"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1976113030&1976113030=60&view_numac=" class="list-item--title">30 november 1976. - Koninklijk besluit tot vaststelling van het tarief voor akten en prestaties van gerechtsdeurwaarders in burgerlijke en handelszaken .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1976113030&1976113030=60&view_numac=" class="button  button-outlined read-more">
+                       1976113030
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM61"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1984062835&1984062835=61&view_numac=" class="list-item--title">28 juni 1984. - Wetboek van de Belgische nationaliteit  .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1984062835&1984062835=61&view_numac=" class="button  button-outlined read-more">
+                       1984062835
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM62"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2002102443&2002102443=62&view_numac=" class="list-item--title">24 oktober 2002. - Koninklijk besluit tot vaststelling van het persoonlijk aandeel van de rechthebbenden in de kosten van de in het raam van de verplichte verzekering voor geneeskundige verzorging en uitkeringen vergoedbare dieetvoeding voor medisch gebruik.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2002102443&2002102443=62&view_numac=" class="button  button-outlined read-more">
+                       2002102443
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM63"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2002102444&2002102444=63&view_numac=" class="list-item--title">24 oktober 2002. - Koninklijk besluit tot vaststelling van het persoonlijk aandeel van de rechthebbenden in de kosten van de in het raam van de verplichte verzekering voor geneeskundige verzorging en uitkeringen vergoedbare diagnostische middelen en verzorgingsmiddelen.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2002102444&2002102444=63&view_numac=" class="button  button-outlined read-more">
+                       2002102444
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM64"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2009032440&2009032440=64&view_numac=" class="list-item--title">24 maart 2009. - Koninklijk besluit betreffende radiotoegang in de frequentiebanden 3410-3500/3510-3600 MHz en 10150-10300/ 10500-10650 MHz .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2009032440&2009032440=64&view_numac=" class="button  button-outlined read-more">
+                       2009032440
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM65"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1996122347&1996122347=65&view_numac=" class="list-item--title">23 december 1996. - Koninklijk besluit tot uitvoering van de artikelen 15, 16 en 17 van de wet van 26 juli 1996 tot modernisering van de sociale zekerheid en tot vrijwaring van de leefbaarheid van de wettelijke pensioenstelsels.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1996122347&1996122347=65&view_numac=" class="button  button-outlined read-more">
+                       1996122347
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM66"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2014052202&2014052202=66&view_numac=" class="list-item--title">22 mei 2014. - Koninklijk besluit tot vaststelling van de procedures, termijnen en voorwaarden waaronder de verplichte verzekering voor geneeskundige verzorging en uitkeringen tegemoetkomt in de kosten van radiofarmaceutische producten.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2014052202&2014052202=66&view_numac=" class="button  button-outlined read-more">
+                       2014052202
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM67"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2005112134&2005112134=67&view_numac=" class="list-item--title">21 november 2005. - Koninklijk besluit betreffende een stelsel van verplichte onderzoeken voor de veilige exploitatie van geregelde diensten met ro-ro-veerboten en hogesnelheidspassagiersvaartuigen  .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2005112134&2005112134=67&view_numac=" class="button  button-outlined read-more">
+                       2005112134
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM68"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1999052051&1999052051=68&view_numac=" class="list-item--title">20 mei 1999. - Besluit van de Brusselse Hoofdstedelijke Regering tot verplichting van het inwinnen van het advies van de Brusselse Hoofdstedelijke Dienst voor Brandweer en Dringende Medische Hulp voor bepaalde ingedeelde inrichtingen.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1999052051&1999052051=68&view_numac=" class="button  button-outlined read-more">
+                       1999052051
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM69"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2001011832&2001011832=69&view_numac=" class="list-item--title">18 januari 2001. - Koninklijk besluit tot vaststelling van het bestek en van de procedure tot toekenning van vergunningen voor de mobiele telecommunicatiesystemen van de derde generatie.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2001011832&2001011832=69&view_numac=" class="button  button-outlined read-more">
+                       2001011832
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM70"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2013071738&2013071738=70&view_numac=" class="list-item--title">17 juli 2013. - Wet betreffende de bescherming tegen valsemunterij en de handhaving van de kwaliteit van de geldomloop.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2013071738&2013071738=70&view_numac=" class="button  button-outlined read-more">
+                       2013071738
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM71"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2015121107&2015121107=71&view_numac=" class="list-item--title">11 december 2015. - Verordening tot uitvoering van artikel 141, § 1, 4°, van de wet betreffende de verplichte verzekering voor geneeskundige verzorging en uitkeringen, gecoördineerd op 14 juli 1994.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2015121107&2015121107=71&view_numac=" class="button  button-outlined read-more">
+                       2015121107
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM72"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2006090184&2006090184=72&view_numac=" class="list-item--title">1 september 2006. - Besluit van de Vlaamse Regering betreffende de modulaire structuur van het secundair onderwijs voor sociale promotie voor het studiegebied Koeling en warmte.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2006090184&2006090184=72&view_numac=" class="button  button-outlined read-more">
+                       2006090184
+                     </a>
+                   </div>
+                 </div>
+ </div>
+<div class="list">
+<div id="list-title-1">
+<h2 class="list-title" id="list-link-1">17&nbsp;maart&nbsp;2026</h2>
+<A name="SUM73"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2014030918&2014030918=73&view_numac=" class="list-item--title">9 maart 2014. - 1 Koninklijk besluit betreffende de gemeentelijke administratieve sancties voor de overtredingen bedoeld in artikel 3, 3° van de wet van 24 juni 2013 betreffende de gemeentelijke administratieve sancties.1 (1).
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2014030918&2014030918=73&view_numac=" class="button  button-outlined read-more">
+                       2014030918
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM74"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2003110632&2003110632=74&view_numac=" class="list-item--title">6 november 2003. - Ministerieel besluit tot vaststelling van het bedrag en de voorwaarden voor de toekenning van de tegemoetkoming, bedoeld in artikel 37, § 12, van de wet betreffende de verplichte verzekering voor geneeskundige verzorging en uitkeringen, gecoördineerd op 14 juli 1994, in de rust- en verzorgingstehuizen en in de rustoorden voor bejaarden.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2003110632&2003110632=74&view_numac=" class="button  button-outlined read-more">
+                       2003110632
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM75"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2001113049&2001113049=75&view_numac=" class="list-item--title">30 november 2001. - Koninklijk besluit houdende verbod op sommige dierproeven.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2001113049&2001113049=75&view_numac=" class="button  button-outlined read-more">
+                       2001113049
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM76"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2020102704&2020102704=76&view_numac=" class="list-item--title">27 oktober 2020. - Wet betreffende een evenredigheidsbeoordeling voorafgaand aan de invoering of de wijziging van een beroepsreglementering.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2020102704&2020102704=76&view_numac=" class="button  button-outlined read-more">
+                       2020102704
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM77"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2006102749&2006102749=77&view_numac=" class="list-item--title">27 oktober 2006. - Decreet betreffende de bodemsanering en de bodembescherming (aangehaald als : Bodemdecreet van 27 oktober 2006) .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2006102749&2006102749=77&view_numac=" class="button  button-outlined read-more">
+                       2006102749
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM78"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1991112550&1991112550=78&view_numac=" class="list-item--title">25 november 1991. - Koninklijk besluit houdende de werkloosheidsreglementering.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1991112550&1991112550=78&view_numac=" class="button  button-outlined read-more">
+                       1991112550
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM79"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1995112031&1995112031=79&view_numac=" class="list-item--title">20 november 1995. - Besluit van de Regering van de Franse Gemeenschap tot vaststelling van het inschrijvingsgeld in het secundair kunstonderwijs met beperkt leerplan (VERTALING).
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1995112031&1995112031=79&view_numac=" class="button  button-outlined read-more">
+                       1995112031
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM80"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2007081762&2007081762=80&view_numac=" class="list-item--title">17 augustus 2007. - Koninklijk besluit tot uitvoering van de artikelen 57 en 59 van de programmawet van 2 januari 2001 wat de harmonisering van de barema's, de loonsverhogingen en tewerkstellingsmaatregelen in bepaalde gezondheidsinstellingen betreft  .
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2007081762&2007081762=80&view_numac=" class="button  button-outlined read-more">
+                       2007081762
+                     </a>
+                   </div>
+                 </div>
+ </div>
+<div class="list">
+<div id="list-title-1">
+<h2 class="list-title" id="list-link-1">16&nbsp;maart&nbsp;2026</h2>
+<A name="SUM81"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2020020419&2020020419=81&view_numac=" class="list-item--title">4 februari 2020. - BURGERLIJK WETBOEK - BOEK 3 : " Goederen ".
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2020020419&2020020419=81&view_numac=" class="button  button-outlined read-more">
+                       2020020419
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM82"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2018052807&2018052807=82&view_numac=" class="list-item--title">28 mei 2018. - Decreet betreffende de AktiF- en AktiF PLUS-maatregel ter bevordering van de werkgelegenheid.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2018052807&2018052807=82&view_numac=" class="button  button-outlined read-more">
+                       2018052807
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM83"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2019042625&2019042625=83&view_numac=" class="list-item--title">26 april 2019. - Decreet betreffende de basisbereikbaarheid.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2019042625&2019042625=83&view_numac=" class="button  button-outlined read-more">
+                       2019042625
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM84"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1990052338&1990052338=84&view_numac=" class="list-item--title">23 mei 1990. - Wet inzake de overbrenging tussen Staten van veroordeelde personen, de overname en de overdracht van het toezicht op voorwaardelijk veroordeelde of voorwaardelijk in vrijheid gestelde personen, en de overname en de overdracht van de tenuitvoerlegging van vrijheidsbenemende straffen en maatregelen.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=1990052338&1990052338=84&view_numac=" class="button  button-outlined read-more">
+                       1990052338
+                     </a>
+                   </div>
+                 </div>
+ <A name="SUM85"></a>
+ <div class="list-item">
+                  <div class="list-item--content">
+                     <p class="list-item--subtitle">
+                       
+                     </p>
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2014051643&2014051643=85&view_numac=" class="list-item--title">16 mei 2014. - Besluit van de Vlaamse Regering houdende de rechtspleging voor sommige Vlaamse bestuursrechtscolleges.
+                     </a>
+                   </div>
+                  <div class="list-item--button">
+                     <a href="article.pl?language=nl&lg_txt=n&caller=SUM&type=cons&sort=date_upd&cn_search=2014051643&2014051643=85&view_numac=" class="button  button-outlined read-more">
+                       2014051643
+                     </a>
+                   </div>
+                 </div>
+ </div>
+           
+              </div>
+            </div>
+          <button class="button button-full button-to-top button-to-top--left">Naar boven</button>
+          </div>
+        </main>
+      </div>
+
+     <!-- Dit is sectie voor footer -->
+    <footer class="page__wrapper page__wrapper--footer no-print">
+      <div class="page__section page__section--footer">
+        <nav class="block-footer" aria-label="Footer">
+          <div>
+            <p class="footer-title">Algemene informatie</p>
+            <ul class="footer-menu">
+              <li class="menu-item">
+                <a href="/img_2024/pdf/GebruiksvoorwaardenNL.pdf" target="_blank">Gebruiksvoorwaarden</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-title">Nuttige links</p>
+            <ul class="footer-menu">
+              <li class="menu-item">
+                <a href="https://justitie.belgium.be/nl" target="_blank">FOD Justitie</a>
+              </li>
+              <li class="menu-item">
+                <a href="https://www.om-mp.be/nl" target="_blank">Openbaar Ministerie</a>
+              </li>
+              <li class="menu-item">
+                <a href="https://www.rechtbanken-tribunaux.be/nl" target="_blank">Rechtbanken en Hoven</a>
+              </li>
+              <li class="menu-item">
+                <a href="https://justitie.belgium.be/nl/rechterlijke_orde/hoven_en_rechtbanken/hof_van_cassatie" target="_blank">Hof van Cassatie</a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <div class="copyright">
+           Copyright © 2024 Belgische Federale Overheidsdiensten
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+
+
