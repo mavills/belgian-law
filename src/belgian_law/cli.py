@@ -138,7 +138,10 @@ TYPE_YEAR_RANGES = {
               help="Output path for the final sorted manifest.")
 @click.option("--type", "law_types", type=click.Choice([t.nl_slug for t in LawType], case_sensitive=False),
               multiple=True, default=None, help="Law types to discover (default: all).")
-def discover(output: Path, law_types: tuple[str, ...]) -> None:
+@click.option("--start-year", type=int, default=None, help="Override start year (default: type's historical start).")
+@click.option("--end-year", type=int, default=None, help="Override end year (default: 2025).")
+@click.option("--cache-dir", type=click.Path(path_type=Path), default=None, help="Cache HTTP responses to disk.")
+def discover(output: Path, law_types: tuple[str, ...], start_year: int | None, end_year: int | None, cache_dir: Path | None) -> None:
     """Discover all laws and their versions, building a sorted manifest."""
     partial_path = output.with_suffix(".partial.jsonl")
     already_discovered = load_discovered_numacs(partial_path)
@@ -148,12 +151,14 @@ def discover(output: Path, law_types: tuple[str, ...]) -> None:
 
     types_to_process = [LawType.from_slug(t) for t in law_types] if law_types else list(TYPE_YEAR_RANGES.keys())
 
-    with JustelScraper() as scraper:
+    with JustelScraper(cache_dir=cache_dir) as scraper:
         for law_type in types_to_process:
-            start_year, end_year = TYPE_YEAR_RANGES[law_type]
-            click.echo(f"Discovering {law_type.nl_slug} ({start_year}-{end_year})...")
+            default_start, default_end = TYPE_YEAR_RANGES[law_type]
+            yr_start = start_year if start_year is not None else default_start
+            yr_end = end_year if end_year is not None else default_end
+            click.echo(f"Discovering {law_type.nl_slug} ({yr_start}-{yr_end})...")
 
-            for year in range(start_year, end_year + 1):
+            for year in range(yr_start, yr_end + 1):
                 try:
                     html = scraper.fetch_year_listing(law_type, year)
                 except Exception:
@@ -195,7 +200,8 @@ def discover(output: Path, law_types: tuple[str, ...]) -> None:
               required=True, help="Path to the sorted manifest.jsonl.")
 @click.option("--data-repo", type=click.Path(exists=True, path_type=Path),
               required=True, help="Path to the data repository.")
-def execute(manifest_path: Path, data_repo: Path) -> None:
+@click.option("--cache-dir", type=click.Path(path_type=Path), default=None, help="Cache HTTP responses to disk.")
+def execute(manifest_path: Path, data_repo: Path, cache_dir: Path | None) -> None:
     """Execute the historical backfill from a manifest."""
     progress_path = manifest_path.with_suffix(".progress")
     completed = read_progress(progress_path)
@@ -207,7 +213,7 @@ def execute(manifest_path: Path, data_repo: Path) -> None:
 
     committer = LawCommitter(data_repo)
 
-    with JustelScraper() as scraper:
+    with JustelScraper(cache_dir=cache_dir) as scraper:
         for i, entry in enumerate(remaining):
             try:
                 html_nl, html_fr = _fetch_version(scraper, entry)

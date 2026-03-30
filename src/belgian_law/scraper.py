@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import hashlib
 import logging
 import time
+from pathlib import Path
 
 import httpx
 
@@ -53,14 +55,23 @@ def build_current_page_url(numac: str, cn: str, language: str) -> str:
 
 
 class JustelScraper:
-    def __init__(self, rate_limit: float = 1.0):
+    def __init__(self, rate_limit: float = 1.0, cache_dir: Path | None = None):
         self._rate_limit = rate_limit
         self._last_request_time = 0.0
+        self._cache_dir = cache_dir
+        if cache_dir:
+            cache_dir.mkdir(parents=True, exist_ok=True)
         self._client = httpx.Client(
             timeout=30.0,
             follow_redirects=True,
             headers={"User-Agent": "belgian-law-sync/0.1 (https://github.com/belgian-law)"},
         )
+
+    def _cache_path(self, url: str) -> Path | None:
+        if not self._cache_dir:
+            return None
+        url_hash = hashlib.sha256(url.encode()).hexdigest()[:16]
+        return self._cache_dir / f"{url_hash}.html"
 
     def _wait_for_rate_limit(self) -> None:
         elapsed = time.monotonic() - self._last_request_time
@@ -68,11 +79,20 @@ class JustelScraper:
             time.sleep(self._rate_limit - elapsed)
 
     def fetch(self, url: str) -> bytes:
+        cache_path = self._cache_path(url)
+        if cache_path and cache_path.exists():
+            logger.debug("Cache hit: %s", url)
+            return cache_path.read_bytes()
+
         self._wait_for_rate_limit()
         logger.info("Fetching %s", url)
         response = self._client.get(url)
         self._last_request_time = time.monotonic()
         response.raise_for_status()
+
+        if cache_path:
+            cache_path.write_bytes(response.content)
+
         return response.content
 
     def fetch_consolidated_law(self, numac: str, law_type: LawType, promulgation_date: str) -> tuple[bytes, bytes]:

@@ -10,3 +10,4 @@ build/
 manifest.partial.jsonl
 manifest.jsonl
 manifest.progress
+.cache/

@@ -286,25 +286,34 @@ def build_ast(tokens: list[dict]) -> list[Section]:
     return roots
 
 
-def _set_fr_fields(sections: list[Section]) -> None:
-    for section in sections:
-        section.heading_fr = section.heading_nl
-        section.heading_nl = ""
-        for article in section.articles:
-            article.text_fr = article.text_nl
-            article.text_nl = ""
-        _set_fr_fields(section.children)
+def _set_fr_fields(nodes: list[Section | Article]) -> None:
+    for node in nodes:
+        if isinstance(node, Article):
+            node.text_fr = node.text_nl
+            node.text_nl = ""
+        elif isinstance(node, Section):
+            node.heading_fr = node.heading_nl
+            node.heading_nl = ""
+            for article in node.articles:
+                article.text_fr = article.text_nl
+                article.text_nl = ""
+            _set_fr_fields(node.children)
 
 
-def _merge_sections(nl_sections: list[Section], fr_sections: list[Section]) -> list[Section]:
-    for i, nl_section in enumerate(nl_sections):
-        if i < len(fr_sections):
-            nl_section.heading_fr = fr_sections[i].heading_fr
-            for j, nl_article in enumerate(nl_section.articles):
-                if j < len(fr_sections[i].articles):
-                    nl_article.text_fr = fr_sections[i].articles[j].text_fr
-            _merge_sections(nl_section.children, fr_sections[i].children)
-    return nl_sections
+def _merge_sections(nl_nodes: list, fr_nodes: list) -> list:
+    for i, nl_node in enumerate(nl_nodes):
+        if i >= len(fr_nodes):
+            break
+        fr_node = fr_nodes[i]
+        if isinstance(nl_node, Article) and isinstance(fr_node, Article):
+            nl_node.text_fr = fr_node.text_fr
+        elif isinstance(nl_node, Section) and isinstance(fr_node, Section):
+            nl_node.heading_fr = fr_node.heading_fr
+            for j, nl_article in enumerate(nl_node.articles):
+                if j < len(fr_node.articles):
+                    nl_article.text_fr = fr_node.articles[j].text_fr
+            _merge_sections(nl_node.children, fr_node.children)
+    return nl_nodes
 
 
 def _render_frontmatter(meta: LawMetadata) -> str:
