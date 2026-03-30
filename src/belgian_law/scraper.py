@@ -1,0 +1,75 @@
+from __future__ import annotations
+
+import logging
+import time
+
+import httpx
+
+from belgian_law.models import LawType
+
+logger = logging.getLogger(__name__)
+
+BASE_URL = "https://www.ejustice.just.fgov.be"
+
+
+def build_eli_url(numac: str, law_type: LawType, promulgation_date: str, language: str) -> str:
+    slug = law_type.nl_slug if language == "nl" else law_type.fr_slug
+    year, month, day = promulgation_date.split("-")
+    return f"{BASE_URL}/eli/{slug}/{year}/{month}/{day}/{numac}/justel"
+
+
+def build_recently_consolidated_url(language: str = "nl") -> str:
+    return f"{BASE_URL}/cgi_wet/summary.pl?language={language}&type=cons&sort=date_upd"
+
+
+def build_year_listing_url(law_type: LawType, year: int, language: str = "nl") -> str:
+    slug = law_type.nl_slug if language == "nl" else law_type.fr_slug
+    return f"{BASE_URL}/eli/{slug}/{year}/"
+
+
+class JustelScraper:
+    def __init__(self, rate_limit: float = 1.0):
+        self._rate_limit = rate_limit
+        self._last_request_time = 0.0
+        self._client = httpx.Client(
+            timeout=30.0,
+            follow_redirects=True,
+            headers={"User-Agent": "belgian-law-sync/0.1 (https://github.com/belgian-law)"},
+        )
+
+    def _wait_for_rate_limit(self) -> None:
+        elapsed = time.monotonic() - self._last_request_time
+        if elapsed < self._rate_limit:
+            time.sleep(self._rate_limit - elapsed)
+
+    def fetch(self, url: str) -> bytes:
+        self._wait_for_rate_limit()
+        logger.info("Fetching %s", url)
+        response = self._client.get(url)
+        self._last_request_time = time.monotonic()
+        response.raise_for_status()
+        return response.content
+
+    def fetch_consolidated_law(self, numac: str, law_type: LawType, promulgation_date: str) -> tuple[bytes, bytes]:
+        url_nl = build_eli_url(numac, law_type, promulgation_date, language="nl")
+        url_fr = build_eli_url(numac, law_type, promulgation_date, language="fr")
+        html_nl = self.fetch(url_nl)
+        html_fr = self.fetch(url_fr)
+        return html_nl, html_fr
+
+    def fetch_recently_consolidated(self) -> bytes:
+        url = build_recently_consolidated_url()
+        return self.fetch(url)
+
+    def fetch_year_listing(self, law_type: LawType, year: int) -> bytes:
+        url = build_year_listing_url(law_type, year)
+        return self.fetch(url)
+
+    def close(self) -> None:
+        self._client.close()
+
+    def __enter__(self) -> JustelScraper:
+        return self
+
+    def __exit__(self, *args) -> None:
+        self.close()
