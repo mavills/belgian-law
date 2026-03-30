@@ -1,0 +1,99 @@
+<h2>Design — Section 1: Architecture Overview</h2>
+<p class="subtitle">Pipeline components and data flow</p>
+
+<div class="section">
+  <div class="mockup">
+    <div class="mockup-header">Pipeline Architecture</div>
+    <div class="mockup-body" style="padding: 24px; font-family: monospace; font-size: 13px; line-height: 1.6;">
+
+      <div style="display: flex; gap: 12px; align-items: stretch; margin-bottom: 24px;">
+        <!-- Step 1: Change Detector -->
+        <div style="flex: 1; border: 2px solid #e8912d; border-radius: 8px; padding: 14px;">
+          <div style="font-weight: bold; color: #e8912d; font-size: 14px;">1. Change Detector</div>
+          <div style="color: #999; font-size: 11px; margin: 4px 0 10px;">change_detector.py</div>
+          <div style="background: #1a1a2e; padding: 10px; border-radius: 4px; font-size: 12px; color: #ccc;">
+            Scrapes Justel "recently consolidated" page.<br>
+            Compares NUMACs against known state.<br>
+            Outputs list of NUMACs to fetch.
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; color: #666; font-size: 20px;">&rarr;</div>
+
+        <!-- Step 2: Scraper -->
+        <div style="flex: 1; border: 2px solid #22c55e; border-radius: 8px; padding: 14px;">
+          <div style="font-weight: bold; color: #22c55e; font-size: 14px;">2. Scraper</div>
+          <div style="color: #999; font-size: 11px; margin: 4px 0 10px;">scraper.py</div>
+          <div style="background: #1a1a2e; padding: 10px; border-radius: 4px; font-size: 12px; color: #ccc;">
+            Fetches consolidated HTML for each NUMAC.<br>
+            Both NL + FR via ELI URLs.<br>
+            Handles ISO-8859-1 encoding.<br>
+            Rate-limited, polite (1-2 req/sec).
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; color: #666; font-size: 20px;">&rarr;</div>
+
+        <!-- Step 3: Parser -->
+        <div style="flex: 1; border: 2px solid #c084fc; border-radius: 8px; padding: 14px;">
+          <div style="font-weight: bold; color: #c084fc; font-size: 14px;">3. Parser</div>
+          <div style="color: #999; font-size: 11px; margin: 4px 0 10px;">parser.py</div>
+          <div style="background: #1a1a2e; padding: 10px; border-radius: 4px; font-size: 12px; color: #ccc;">
+            Parses legacy HTML into structured data.<br>
+            Extracts: metadata, TOC, articles,<br>
+            amendment annotations, cross-refs.<br>
+            Outputs Markdown + YAML frontmatter.
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; color: #666; font-size: 20px;">&rarr;</div>
+
+        <!-- Step 4: Committer -->
+        <div style="flex: 1; border: 2px solid #7dd3fc; border-radius: 8px; padding: 14px;">
+          <div style="font-weight: bold; color: #7dd3fc; font-size: 14px;">4. Committer</div>
+          <div style="color: #999; font-size: 11px; margin: 4px 0 10px;">committer.py</div>
+          <div style="background: #1a1a2e; padding: 10px; border-radius: 4px; font-size: 12px; color: #ccc;">
+            Writes Markdown files to data repo.<br>
+            Creates one git commit per law.<br>
+            Commit msg: modifying act ref,<br>
+            ELI URI, entry-into-force date.
+          </div>
+        </div>
+      </div>
+
+      <!-- Data stores -->
+      <div style="display: flex; gap: 12px;">
+        <div style="flex: 1; border: 1px dashed #555; border-radius: 8px; padding: 12px; text-align: center;">
+          <div style="color: #fbbf24; font-weight: bold; font-size: 12px;">ejustice.just.fgov.be</div>
+          <div style="color: #999; font-size: 11px;">Justel HTML (source)</div>
+        </div>
+        <div style="flex: 1; border: 1px dashed #555; border-radius: 8px; padding: 12px; text-align: center;">
+          <div style="color: #fbbf24; font-weight: bold; font-size: 12px;">state.json</div>
+          <div style="color: #999; font-size: 11px;">Tracks last sync date + known NUMACs</div>
+        </div>
+        <div style="flex: 1; border: 1px dashed #555; border-radius: 8px; padding: 12px; text-align: center;">
+          <div style="color: #fbbf24; font-weight: bold; font-size: 12px;">belgian-law-data/</div>
+          <div style="color: #999; font-size: 11px;">Git repo with Markdown law files</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>CLI Interface</h3>
+  <div style="background: #1a1a2e; padding: 16px; border-radius: 8px; font-family: monospace; font-size: 13px; color: #ccc; line-height: 1.8;">
+    <div style="color: #22c55e;">$ belgian-law sync</div>
+    <div style="color: #999;"># Full pipeline: detect → scrape → parse → commit</div>
+    <br>
+    <div style="color: #22c55e;">$ belgian-law sync --since 2026-03-01</div>
+    <div style="color: #999;"># Sync all changes since a specific date</div>
+    <br>
+    <div style="color: #22c55e;">$ belgian-law fetch 2014003194</div>
+    <div style="color: #999;"># Fetch and parse a single law by NUMAC</div>
+    <br>
+    <div style="color: #22c55e;">$ belgian-law backfill --type wet --year 2024</div>
+    <div style="color: #999;"># Backfill all federal laws from 2024 (via ELI listing)</div>
+  </div>
+</div>

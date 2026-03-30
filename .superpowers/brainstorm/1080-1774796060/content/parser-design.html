@@ -1,0 +1,108 @@
+<h2>Design — Section 3: HTML Parser</h2>
+<p class="subtitle">The hardest part — turning legacy Justel HTML into structured Markdown</p>
+
+<div class="section">
+  <h3>Input: What We're Parsing</h3>
+  <div style="background: #1a1a2e; padding: 16px; border-radius: 8px; font-family: monospace; font-size: 12px; color: #ccc; line-height: 1.7; overflow-x: auto;">
+    <div style="color: #999;"><!-- Entire law text lives on a SINGLE HTML line inside div#list-title-3 --></div>
+    <div style="color: #999;"><!-- ISO-8859-1 encoded, BR tags for newlines, &amp;nbsp; for indentation --></div>
+    <br>
+    <div style="color: #e8912d;">Section 1: Metadata</div>
+    <div>&lt;div id="list-title-1" class="box"&gt;</div>
+    <div>&nbsp;&nbsp;&lt;p class="list-item--title"&gt;25 APRIL 2014. - Wet betreffende...&lt;/p&gt;</div>
+    <div>&nbsp;&nbsp;&lt;p&gt;&lt;strong&gt;Bron:&lt;/strong&gt; Financien - Justitie&lt;/p&gt;</div>
+    <div>&nbsp;&nbsp;&lt;p&gt;&lt;strong&gt;Publicatie:&lt;/strong&gt; 7 mei 2014&lt;/p&gt;</div>
+    <div>&nbsp;&nbsp;&lt;p&gt;&lt;strong&gt;Numac:&lt;/strong&gt; 2014003194&lt;/p&gt;</div>
+    <div>&lt;/div&gt;</div>
+    <br>
+    <div style="color: #22c55e;">Section 2: Table of Contents (anchors)</div>
+    <div>&lt;A NAME='LNKR0001' HREF='#LNK0001'&gt;BOEK I.&lt;/A&gt; - TOEPASSINGSGEBIED</div>
+    <br>
+    <div style="color: #c084fc;">Section 3: Full Text (one giant line)</div>
+    <div>&lt;A NAME='LNK0001'&gt;BOEK I.&lt;/A&gt; - TOEPASSINGSGEBIED&lt;BR&gt;</div>
+    <div>&amp;nbsp;&amp;nbsp;&lt;A NAME='Art.1'&gt;&lt;/A&gt;Artikel 1. ...&lt;BR&gt;</div>
+    <br>
+    <div style="color: #fbbf24;">Amendment annotations (inline)</div>
+    <div>[&lt;sup&gt;&lt;font color=red&gt;&lt;a href=#t title='&lt;W 2021-07-11/08,</div>
+    <div>&nbsp;&nbsp;art. 17, 027; Inwerkingtreding : 06-10-2022&gt;'&gt;</div>
+    <div>&nbsp;&nbsp;&lt;span style='color:red;'&gt;5&lt;/span&gt;&lt;/a&gt;&lt;/font&gt;&lt;/sup&gt;</div>
+    <div>&nbsp;&nbsp;Modified text here...]&lt;sup&gt;...&lt;/sup&gt;</div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Parsing Strategy: 4 Phases</h3>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+
+    <div style="border: 2px solid #e8912d; border-radius: 8px; padding: 14px;">
+      <div style="font-weight: bold; color: #e8912d;">Phase 1: Extract Sections</div>
+      <div style="font-size: 12px; color: #999; margin-top: 4px;">BeautifulSoup</div>
+      <div style="font-size: 13px; color: #ccc; margin-top: 8px;">
+        Split page into known sections by <code>div#list-title-N</code> IDs.<br>
+        Extract metadata from section 1 (key-value pairs).<br>
+        Extract raw text blob from section 3.
+      </div>
+    </div>
+
+    <div style="border: 2px solid #22c55e; border-radius: 8px; padding: 14px;">
+      <div style="font-weight: bold; color: #22c55e;">Phase 2: Tokenize Text Blob</div>
+      <div style="font-size: 12px; color: #999; margin-top: 4px;">Regex + state machine</div>
+      <div style="font-size: 13px; color: #ccc; margin-top: 8px;">
+        Split the single-line text blob on <code>&lt;BR&gt;</code> tags.<br>
+        Identify structural elements by anchor patterns:<br>
+        <code>NAME='LNK*'</code> → heading<br>
+        <code>NAME='Art.*'</code> → article start<br>
+        <code>[&lt;sup&gt;...&lt;/sup&gt; ... ]&lt;sup&gt;</code> → amendment
+      </div>
+    </div>
+
+    <div style="border: 2px solid #c084fc; border-radius: 8px; padding: 14px;">
+      <div style="font-weight: bold; color: #c084fc;">Phase 3: Build AST</div>
+      <div style="font-size: 12px; color: #999; margin-top: 4px;">Dataclass tree</div>
+      <div style="font-size: 13px; color: #ccc; margin-top: 8px;">
+        Assemble tokens into a tree:<br>
+        <code>Law → Book → Title → Chapter → Article</code><br>
+        Each article holds its text + amendment refs.<br>
+        Heading hierarchy inferred from anchor nesting.
+      </div>
+    </div>
+
+    <div style="border: 2px solid #7dd3fc; border-radius: 8px; padding: 14px;">
+      <div style="font-weight: bold; color: #7dd3fc;">Phase 4: Render Markdown</div>
+      <div style="font-size: 12px; color: #999; margin-top: 4px;">Template-based</div>
+      <div style="font-size: 13px; color: #ccc; margin-top: 8px;">
+        Walk the AST, emit Markdown:<br>
+        Headings → <code># / ## / ###</code><br>
+        Articles → <code>### Artikel N / Article N</code><br>
+        Amendments → footnotes <code>[^N]</code><br>
+        Merge NL + FR trees by article number.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="section">
+  <h3>Bilingual Merging</h3>
+  <div style="background: #1e1e2e; border: 1px solid #333; border-radius: 8px; padding: 16px; font-size: 13px; color: #ccc; line-height: 1.6;">
+    The parser runs independently on NL and FR HTML, producing two ASTs. The merger aligns them by article number (which is language-independent) and interleaves them into the bilingual format. If an article exists in one language but not the other (rare, historical edge case), it's included with a note.
+  </div>
+</div>
+
+<div class="section">
+  <h3>Libraries</h3>
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; font-size: 13px;">
+    <div style="background: #1e1e2e; border: 1px solid #333; border-radius: 8px; padding: 12px;">
+      <div style="font-weight: bold; color: #fbbf24;">beautifulsoup4</div>
+      <div style="color: #999;">HTML parsing + section extraction</div>
+    </div>
+    <div style="background: #1e1e2e; border: 1px solid #333; border-radius: 8px; padding: 12px;">
+      <div style="font-weight: bold; color: #fbbf24;">httpx</div>
+      <div style="color: #999;">Async HTTP client for scraping</div>
+    </div>
+    <div style="background: #1e1e2e; border: 1px solid #333; border-radius: 8px; padding: 12px;">
+      <div style="font-weight: bold; color: #fbbf24;">gitpython</div>
+      <div style="color: #999;">Git operations on data repo</div>
+    </div>
+  </div>
+</div>

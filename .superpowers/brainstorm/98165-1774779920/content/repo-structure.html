@@ -1,0 +1,115 @@
+<h2>Design — Section 2: Repository & File Structure</h2>
+<p class="subtitle">How laws are organized on disk</p>
+
+<div class="section">
+  <h3>Operational Repo: belgian-law/</h3>
+  <div style="background: #1a1a2e; padding: 16px; border-radius: 8px; font-family: monospace; font-size: 13px; color: #ccc; line-height: 1.8;">
+    <div>belgian-law/</div>
+    <div>&nbsp;&nbsp;├── CLAUDE.md</div>
+    <div>&nbsp;&nbsp;├── mise.toml</div>
+    <div>&nbsp;&nbsp;├── pyproject.toml</div>
+    <div>&nbsp;&nbsp;├── src/</div>
+    <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── belgian_law/</div>
+    <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── __init__.py</div>
+    <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── cli.py<span style="color: #999;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Click/Typer CLI entrypoint</span></div>
+    <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── change_detector.py<span style="color: #999;">&nbsp;# Poll Justel for updates</span></div>
+    <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── scraper.py<span style="color: #999;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Fetch HTML via ELI</span></div>
+    <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── parser.py<span style="color: #999;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# HTML → Markdown</span></div>
+    <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── committer.py<span style="color: #999;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Git operations on data repo</span></div>
+    <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── models.py<span style="color: #999;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Dataclasses for law structure</span></div>
+    <div>&nbsp;&nbsp;└── tests/</div>
+    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── fixtures/<span style="color: #999;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Sample HTML pages from Justel</span></div>
+    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── test_parser.py</div>
+    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── test_change_detector.py</div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Data Repo: belgian-law-data/</h3>
+  <div style="background: #1a1a2e; padding: 16px; border-radius: 8px; font-family: monospace; font-size: 13px; color: #ccc; line-height: 1.8;">
+    <div>belgian-law-data/</div>
+    <div>&nbsp;&nbsp;├── wet/<span style="color: #999;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Federal laws (wet/loi)</span></div>
+    <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── 1804/</div>
+    <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── 03-21/</div>
+    <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── 1804032150.md<span style="color: #999;">&nbsp;# Civil Code (by NUMAC)</span></div>
+    <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── 2014/</div>
+    <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── 04-25/</div>
+    <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── 2014003194.md</div>
+    <div>&nbsp;&nbsp;├── besluit/<span style="color: #999;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Royal/ministerial decrees</span></div>
+    <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── 2024/</div>
+    <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── ...</div>
+    <div>&nbsp;&nbsp;├── decreet/<span style="color: #999;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Regional decrees</span></div>
+    <div>&nbsp;&nbsp;├── ordonnantie/<span style="color: #999;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Brussels ordinances</span></div>
+    <div>&nbsp;&nbsp;├── grondwet/<span style="color: #999;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Constitution</span></div>
+    <div>&nbsp;&nbsp;└── state.json<span style="color: #999;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Sync state (last run, known NUMACs)</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Directory Naming: Why Dutch?</h3>
+  <div style="background: #1e1e2e; border: 1px solid #333; border-radius: 8px; padding: 16px; font-size: 13px; color: #ccc;">
+    Top-level directories use Dutch ELI type slugs (<code>wet</code>, <code>besluit</code>, <code>decreet</code>, <code>ordonnantie</code>, <code>grondwet</code>). This mirrors the ELI URL structure and avoids a language-preference debate — we just pick one consistently. Dutch is shorter in most cases. The file content itself is bilingual.
+  </div>
+</div>
+
+<div class="section">
+  <h3>Path Convention</h3>
+  <div style="background: #1e1e2e; border: 1px solid #333; border-radius: 8px; padding: 16px; font-size: 13px; color: #ccc;">
+    <code style="color: #7dd3fc;">{type}/{promulgation_year}/{MM-DD}/{NUMAC}.md</code>
+    <br><br>
+    Maps directly to ELI: <code style="color: #999;">/eli/{type}/{YYYY}/{MM}/{DD}/{NUMAC}/justel</code>
+    <br><br>
+    <strong>Why NUMAC as filename?</strong> It's globally unique and stable. The promulgation date in the path provides human-browsable grouping, while NUMAC prevents collisions (multiple laws can share a promulgation date).
+  </div>
+</div>
+
+<div class="section">
+  <h3>Example File: wet/2014/04-25/2014003194.md</h3>
+  <div style="background: #1a1a2e; padding: 16px; border-radius: 8px; font-family: monospace; font-size: 12px; color: #ccc; line-height: 1.7; white-space: pre;">---
+numac: "2014003194"
+type: wet
+date_promulgation: 2014-04-25
+date_publication: 2014-05-07
+date_entry_into_force: 2014-05-07
+source: Finances - Justice
+dossier: "2014-04-25/08"
+eli:
+  nl: /eli/wet/2014/04/25/2014003194/justel
+  fr: /eli/loi/2014/04/25/2014003194/justel
+title:
+  nl: "25 APRIL 2014. - Wet betreffende het statuut van..."
+  fr: "25 AVRIL 2014. - Loi relative au statut et au..."
+last_amended_by:
+  numac: "2021071108"
+  article: 17
+  version: "027"
+  entry_into_force: 2022-10-06
+---
+
+# BOEK I. - TOEPASSINGSGEBIED / LIVRE Ier. - CHAMP D'APPLICATION
+
+## TITEL I. - Toepassingsgebied / TITRE Ier. - Champ d'application
+
+### Artikel 1 / Article 1er
+
+**NL:**
+Deze wet is van toepassing op de ...
+
+**FR:**
+La présente loi s'applique aux ...
+
+### Artikel 2 / Article 2
+
+**NL:**
+Voor de toepassing van deze wet wordt verstaan onder: [^1]
+1° ...
+
+**FR:**
+Pour l'application de la présente loi, on entend par: [^1]
+1° ...
+
+[^1]: Gewijzigd bij W 2021-07-11/08, art. 17, 027;
+      Inwerkingtreding: 06-10-2022 /
+      Modifié par L 2021-07-11/08, art. 17, 027;
+      En vigueur: 06-10-2022</div>
+</div>

@@ -3,9 +3,10 @@ from __future__ import annotations
 import re
 from datetime import date
 
+import yaml
 from bs4 import BeautifulSoup
 
-from belgian_law.models import LawMetadata, LawType
+from belgian_law.models import Amendment, Article, Law, LawMetadata, LawType, Section
 
 _ARTICLE_PATTERN = re.compile(
     r"<[Aa]\s+[^>]*[Nn][Aa][Mm][Ee]=[\"']Art\.([^\"']+)[\"'][^>]*>.*?</[Aa]>"
@@ -223,3 +224,163 @@ def tokenize_text(blob: str) -> list[dict]:
             })
 
     return tokens
+
+
+_HEADING_HIERARCHY = {
+    "BOEK": 1, "LIVRE": 1,
+    "DEEL": 1, "PARTIE": 1,
+    "TITEL": 2, "TITRE": 2,
+    "HOOFDSTUK": 3, "CHAPITRE": 3,
+    "AFDELING": 4, "SECTION": 4,
+    "ONDERAFDELING": 5, "SOUS-SECTION": 5,
+}
+
+
+def _heading_level(text: str) -> int:
+    first_word = text.split(".")[0].split(" ")[0].upper()
+    return _HEADING_HIERARCHY.get(first_word, 6)
+
+
+def build_ast(tokens: list[dict]) -> list[Section]:
+    roots: list[Section] = []
+    stack: list[Section] = []
+
+    for token in tokens:
+        if token["type"] == "heading":
+            level = _heading_level(token["text"])
+            section = Section(heading_nl=token["text"], heading_fr="", level=level)
+
+            while stack and stack[-1].level >= level:
+                stack.pop()
+
+            if stack:
+                stack[-1].children.append(section)
+            else:
+                roots.append(section)
+
+            stack.append(section)
+
+        elif token["type"] == "article":
+            article = Article(
+                number=token["number"],
+                text_nl=token["text"],
+                text_fr="",
+                amendments=token.get("amendments", []),
+            )
+            if stack:
+                stack[-1].articles.append(article)
+            else:
+                roots.append(article)  # type: ignore[arg-type]
+
+        elif token["type"] == "text":
+            if stack and stack[-1].articles:
+                last_article = stack[-1].articles[-1]
+                if last_article.text_nl:
+                    last_article.text_nl = last_article.text_nl + "\n\n" + token["text"]
+                else:
+                    last_article.text_nl = token["text"]
+
+    return roots
+
+
+def _set_fr_fields(sections: list[Section]) -> None:
+    for section in sections:
+        section.heading_fr = section.heading_nl
+        section.heading_nl = ""
+        for article in section.articles:
+            article.text_fr = article.text_nl
+            article.text_nl = ""
+        _set_fr_fields(section.children)
+
+
+def _merge_sections(nl_sections: list[Section], fr_sections: list[Section]) -> list[Section]:
+    for i, nl_section in enumerate(nl_sections):
+        if i < len(fr_sections):
+            nl_section.heading_fr = fr_sections[i].heading_fr
+            for j, nl_article in enumerate(nl_section.articles):
+                if j < len(fr_sections[i].articles):
+                    nl_article.text_fr = fr_sections[i].articles[j].text_fr
+            _merge_sections(nl_section.children, fr_sections[i].children)
+    return nl_sections
+
+
+def _render_frontmatter(meta: LawMetadata) -> str:
+    data = {
+        "numac": meta.numac,
+        "type": meta.law_type.nl_slug,
+        "date_promulgation": meta.date_promulgation.isoformat(),
+        "date_publication": meta.date_publication.isoformat(),
+        "date_entry_into_force": meta.date_entry_into_force.isoformat(),
+        "source": meta.source,
+        "dossier": meta.dossier,
+        "eli_nl": meta.eli_nl,
+        "eli_fr": meta.eli_fr,
+        "title_nl": meta.title_nl,
+        "title_fr": meta.title_fr,
+    }
+    return "---\n" + yaml.dump(data, allow_unicode=True, default_flow_style=False, sort_keys=False) + "---\n"
+
+
+def _render_article(article: Article) -> str:
+    lines = [
+        f"### Artikel {article.number} / Article {article.number}",
+        "",
+        f"**NL:** {article.text_nl}",
+        "",
+        f"**FR:** {article.text_fr}",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def _render_section(section: Section, depth: int = 1) -> str:
+    prefix = "#" * depth
+    heading = section.heading_nl or section.heading_fr
+    lines = [f"{prefix} {heading}", ""]
+
+    for article in section.articles:
+        lines.append(_render_article(article))
+
+    for child in section.children:
+        lines.append(_render_section(child, depth + 1))
+
+    return "\n".join(lines)
+
+
+def render_markdown(law: Law) -> str:
+    parts = [_render_frontmatter(law.metadata)]
+
+    for section in law.sections:
+        parts.append(_render_section(section, depth=1))
+
+    for article in law.articles:
+        parts.append(_render_article(article))
+
+    return "\n".join(parts)
+
+
+def parse_law(html_nl: bytes, html_fr: bytes) -> Law:
+    meta_nl = extract_metadata(html_nl, language="nl")
+    meta_fr = extract_metadata(html_fr, language="fr")
+    meta_nl.title_fr = meta_fr.title_fr
+
+    blob_nl = extract_text_blob(html_nl)
+    blob_fr = extract_text_blob(html_fr)
+
+    tokens_nl = tokenize_text(blob_nl)
+    tokens_fr = tokenize_text(blob_fr)
+
+    sections_nl = build_ast(tokens_nl)
+    sections_fr = build_ast(tokens_fr)
+
+    _set_fr_fields(sections_fr)
+    merged = _merge_sections(sections_nl, sections_fr)
+
+    top_level_articles = [s for s in merged if isinstance(s, Article)]
+    top_level_sections = [s for s in merged if isinstance(s, Section)]
+
+    return Law(
+        metadata=meta_nl,
+        sections=top_level_sections,
+        articles=top_level_articles,
+    )

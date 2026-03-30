@@ -1,0 +1,118 @@
+<h2>Design — Section 4: Sync Workflow & Commit Strategy</h2>
+<p class="subtitle">How changes are detected, tracked, and committed</p>
+
+<div class="section">
+  <h3>Sync Workflow</h3>
+  <div class="mockup">
+    <div class="mockup-header">belgian-law sync</div>
+    <div class="mockup-body" style="padding: 24px; font-family: monospace; font-size: 13px; line-height: 1.6;">
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <div style="background: #e8912d; color: #000; padding: 4px 10px; border-radius: 4px; font-weight: bold; white-space: nowrap;">Step 1</div>
+          <div style="color: #ccc;">Read <code>state.json</code> → get last sync date</div>
+        </div>
+
+        <div style="color: #555; padding-left: 40px;">↓</div>
+
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <div style="background: #e8912d; color: #000; padding: 4px 10px; border-radius: 4px; font-weight: bold; white-space: nowrap;">Step 2</div>
+          <div style="color: #ccc;">Fetch Justel "recently consolidated" page → list of (NUMAC, update_date) pairs</div>
+        </div>
+
+        <div style="color: #555; padding-left: 40px;">↓</div>
+
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <div style="background: #e8912d; color: #000; padding: 4px 10px; border-radius: 4px; font-weight: bold; white-space: nowrap;">Step 3</div>
+          <div style="color: #ccc;">Filter: only NUMACs updated since last sync date</div>
+        </div>
+
+        <div style="color: #555; padding-left: 40px;">↓</div>
+
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <div style="background: #22c55e; color: #000; padding: 4px 10px; border-radius: 4px; font-weight: bold; white-space: nowrap;">Step 4</div>
+          <div style="color: #ccc;">For each NUMAC: fetch NL HTML + FR HTML (rate-limited, 1 req/sec)</div>
+        </div>
+
+        <div style="color: #555; padding-left: 40px;">↓</div>
+
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <div style="background: #c084fc; color: #000; padding: 4px 10px; border-radius: 4px; font-weight: bold; white-space: nowrap;">Step 5</div>
+          <div style="color: #ccc;">Parse both → build ASTs → merge → render bilingual Markdown</div>
+        </div>
+
+        <div style="color: #555; padding-left: 40px;">↓</div>
+
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <div style="background: #7dd3fc; color: #000; padding: 4px 10px; border-radius: 4px; font-weight: bold; white-space: nowrap;">Step 6</div>
+          <div style="color: #ccc;">Write .md file to data repo → <code>git add</code> → <code>git commit</code> (one per law)</div>
+        </div>
+
+        <div style="color: #555; padding-left: 40px;">↓</div>
+
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <div style="background: #555; color: #fff; padding: 4px 10px; border-radius: 4px; font-weight: bold; white-space: nowrap;">Step 7</div>
+          <div style="color: #ccc;">Update <code>state.json</code> with new sync date → <code>git push</code></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>state.json</h3>
+  <div style="background: #1a1a2e; padding: 16px; border-radius: 8px; font-family: monospace; font-size: 13px; color: #ccc; line-height: 1.7; white-space: pre;">{
+  "last_sync": "2026-03-28T18:00:00Z",
+  "schema_version": 1
+}</div>
+  <div style="margin-top: 8px; font-size: 13px; color: #999;">
+    Minimal state — just the last sync timestamp. The data repo's git history IS the complete state of what's been synced. If state.json is lost, we can reconstruct from git log.
+  </div>
+</div>
+
+<div class="section">
+  <h3>Commit Message Format</h3>
+  <div style="background: #1a1a2e; padding: 16px; border-radius: 8px; font-family: monospace; font-size: 12px; color: #ccc; line-height: 1.7; white-space: pre; overflow-x: auto;"><span style="color: #22c55e;">Update</span> Wet van 25 april 2014 betreffende het statuut van...
+
+Amended by: W 2021-07-11/08, art. 17 (version 027)
+Entry into force: 2022-10-06
+
+NUMAC: 2014003194
+ELI (NL): https://www.ejustice.just.fgov.be/eli/wet/2014/04/25/2014003194/justel
+ELI (FR): https://www.ejustice.just.fgov.be/eli/loi/2014/04/25/2014003194/justel
+Synced: 2026-03-28T18:00:00Z</div>
+  <div style="margin-top: 12px; font-size: 13px; color: #999;">
+    For initial imports (backfill), the subject line uses <code style="color: #7dd3fc;">Import</code> instead of <code style="color: #22c55e;">Update</code>.
+  </div>
+</div>
+
+<div class="section">
+  <h3>Edge Cases</h3>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px;">
+    <div style="background: #1e1e2e; border: 1px solid #333; border-radius: 8px; padding: 12px;">
+      <div style="font-weight: bold; color: #fbbf24;">New law (first time seen)</div>
+      <div style="color: #999;">File doesn't exist yet → create it. Commit msg: <code>Import</code>.</div>
+    </div>
+    <div style="background: #1e1e2e; border: 1px solid #333; border-radius: 8px; padding: 12px;">
+      <div style="font-weight: bold; color: #fbbf24;">Law repealed</div>
+      <div style="color: #999;">Keep the file (it's history). Add <code>repealed: true</code> + date to frontmatter.</div>
+    </div>
+    <div style="background: #1e1e2e; border: 1px solid #333; border-radius: 8px; padding: 12px;">
+      <div style="font-weight: bold; color: #fbbf24;">Multiple amendments same day</div>
+      <div style="color: #999;">Justel shows the cumulative result. We get one commit with all changes.</div>
+    </div>
+    <div style="background: #1e1e2e; border: 1px solid #333; border-radius: 8px; padding: 12px;">
+      <div style="font-weight: bold; color: #fbbf24;">Parser failure</div>
+      <div style="color: #999;">Log error, skip law, continue sync. Don't block the whole run.</div>
+    </div>
+    <div style="background: #1e1e2e; border: 1px solid #333; border-radius: 8px; padding: 12px;">
+      <div style="font-weight: bold; color: #fbbf24;">No changes detected</div>
+      <div style="color: #999;">Parsed content identical to existing file → skip commit (no empty commits).</div>
+    </div>
+    <div style="background: #1e1e2e; border: 1px solid #333; border-radius: 8px; padding: 12px;">
+      <div style="font-weight: bold; color: #fbbf24;">German translations</div>
+      <div style="color: #999;">v1: skip. Flag for later. Small subset of laws have DE versions.</div>
+    </div>
+  </div>
+</div>

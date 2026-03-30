@@ -1,0 +1,88 @@
+<h2>Architecture Approaches</h2>
+<p class="subtitle">Three strategies for the daily sync pipeline</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Justel-First (Recommended)</h3>
+      <p>Use Justel's "recently consolidated" page as the change feed. Scrape consolidated texts directly. Each sync run:</p>
+      <ol style="margin: 8px 0; padding-left: 20px; color: #ccc; font-size: 13px;">
+        <li>Poll <code>cgi_wet/summary.pl?type=cons&sort=date_upd</code> for recently updated laws</li>
+        <li>For each new/updated NUMAC, fetch the consolidated HTML (NL + FR)</li>
+        <li>Parse HTML → Markdown with YAML frontmatter</li>
+        <li>Commit to the data repo with amendment metadata in the commit message</li>
+      </ol>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul>
+          <li>Single source of truth (Justel already applies patches)</li>
+          <li>Built-in change detection via the "recently updated" page</li>
+          <li>Amendment annotations in the HTML provide traceability back to Staatsblad</li>
+          <li>Simplest pipeline — no patch application logic needed</li>
+        </ul></div>
+        <div class="cons"><h4>Cons</h4><ul>
+          <li>D+1 delay (Justel updates day after Staatsblad publication)</li>
+          <li>Dependent on Justel's update schedule</li>
+          <li>No independent verification of patches</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Staatsblad-First (Patch Replay)</h3>
+      <p>Scrape the daily Staatsblad index, parse modification instructions, apply them as patches to existing law files. Cross-check with Justel.</p>
+      <ol style="margin: 8px 0; padding-left: 20px; color: #ccc; font-size: 13px;">
+        <li>Poll <code>summary.pl?sum_date=YYYY-MM-DD</code> for daily Staatsblad publications</li>
+        <li>Parse modification text (free text: "In Article 5, replace X with Y")</li>
+        <li>Apply patches to existing law Markdown files</li>
+        <li>Verify result against Justel consolidated text</li>
+      </ol>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul>
+          <li>Real-time: no D+1 delay</li>
+          <li>True "patch" semantics — each commit IS the legislative amendment</li>
+          <li>Independent from Justel availability</li>
+        </ul></div>
+        <div class="cons"><h4>Cons</h4><ul>
+          <li>Parsing free-text amendment instructions is extremely hard (NLP problem)</li>
+          <li>Belgian amendment language varies wildly across acts</li>
+          <li>Requires maintaining a full working copy to apply patches to</li>
+          <li>Dramatically more complex — likely needs LLM assistance for parsing</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Hybrid (Justel-First + Staatsblad Metadata)</h3>
+      <p>Use Justel as the source for consolidated text (like A), but also scrape Staatsblad publication metadata to enrich commit messages and detect changes earlier.</p>
+      <ol style="margin: 8px 0; padding-left: 20px; color: #ccc; font-size: 13px;">
+        <li>Daily: scrape Staatsblad index → record which laws were modified (metadata only)</li>
+        <li>D+1: fetch updated consolidated texts from Justel</li>
+        <li>Parse HTML → Markdown, commit with Staatsblad publication metadata</li>
+        <li>Optionally: diff old vs new consolidated text to auto-generate a summary of what changed</li>
+      </ol>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul>
+          <li>Best traceability: commit links to both Staatsblad publication and Justel consolidated text</li>
+          <li>Predictive: knows what's coming before Justel updates</li>
+          <li>Can flag discrepancies between expected and actual changes</li>
+        </ul></div>
+        <div class="cons"><h4>Cons</h4><ul>
+          <li>More complex than A (two scraping targets)</li>
+          <li>Staatsblad metadata scraping adds moderate effort</li>
+          <li>Still has D+1 delay for actual text</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="margin-top: 24px; color: #999; font-size: 13px;">
+  <strong>Recommendation:</strong> Start with <strong>A (Justel-First)</strong> for v1 — it's the simplest path to a working pipeline. The "recently updated" endpoint is essentially a free change feed. Evolve toward C later by layering Staatsblad metadata on top. Approach B is a research project in itself (NLP parsing of legislative amendment language) and should only be considered much later.
+</p>

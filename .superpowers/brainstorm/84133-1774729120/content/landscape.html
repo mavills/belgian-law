@@ -1,0 +1,101 @@
+<h2>Belgian Legislation Landscape</h2>
+<p class="subtitle">Data sources, identifiers, and endpoints discovered</p>
+
+<div class="section">
+  <h3>Data Flow: How Belgian Law Gets Published</h3>
+  <div class="mockup">
+    <div class="mockup-header">Publication Pipeline</div>
+    <div class="mockup-body" style="padding: 24px; font-family: monospace; font-size: 14px; line-height: 1.8;">
+      <div style="display: flex; gap: 16px; align-items: stretch;">
+        <!-- Left: Staatsblad -->
+        <div style="flex: 1; border: 2px solid #e8912d; border-radius: 8px; padding: 16px;">
+          <div style="font-weight: bold; color: #e8912d; margin-bottom: 8px;">STAATSBLAD / MONITEUR BELGE</div>
+          <div style="font-size: 12px; color: #999; margin-bottom: 12px;">"The Commits" &mdash; daily patches</div>
+          <div style="background: #1a1a2e; padding: 12px; border-radius: 4px; margin-bottom: 8px;">
+            <div style="color: #aaa; font-size: 11px;">Daily Index (per edition)</div>
+            <div style="color: #7dd3fc;">summary.pl?sum_date=YYYY-MM-DD</div>
+          </div>
+          <div style="background: #1a1a2e; padding: 12px; border-radius: 4px; margin-bottom: 8px;">
+            <div style="color: #aaa; font-size: 11px;">Individual Publication</div>
+            <div style="color: #7dd3fc;">eli/{type}/{date}/{NUMAC}/staatsblad</div>
+          </div>
+          <div style="background: #1a1a2e; padding: 12px; border-radius: 4px;">
+            <div style="color: #aaa; font-size: 11px;">Full Day PDF</div>
+            <div style="color: #7dd3fc;">mopdf/YYYY/MM/DD_N.pdf</div>
+          </div>
+        </div>
+
+        <!-- Arrow -->
+        <div style="display: flex; align-items: center; font-size: 24px; color: #666; flex-direction: column; justify-content: center;">
+          <div style="font-size: 12px; color: #999; margin-bottom: 4px;">D+1</div>
+          <div>&rarr;</div>
+        </div>
+
+        <!-- Right: Justel -->
+        <div style="flex: 1; border: 2px solid #22c55e; border-radius: 8px; padding: 16px;">
+          <div style="font-weight: bold; color: #22c55e; margin-bottom: 8px;">JUSTEL (Consolidated)</div>
+          <div style="font-size: 12px; color: #999; margin-bottom: 12px;">"The Main Branch" &mdash; current state of law</div>
+          <div style="background: #1a1a2e; padding: 12px; border-radius: 4px; margin-bottom: 8px;">
+            <div style="color: #aaa; font-size: 11px;">Consolidated Text</div>
+            <div style="color: #7dd3fc;">eli/{type}/{date}/{NUMAC}/justel</div>
+          </div>
+          <div style="background: #1a1a2e; padding: 12px; border-radius: 4px; margin-bottom: 8px;">
+            <div style="color: #aaa; font-size: 11px;">Recently Updated</div>
+            <div style="color: #7dd3fc;">cgi_wet/summary.pl?type=cons&sort=date_upd</div>
+          </div>
+          <div style="background: #1a1a2e; padding: 12px; border-radius: 4px;">
+            <div style="color: #aaa; font-size: 11px;">Year Listing (discovery!)</div>
+            <div style="color: #7dd3fc;">eli/{type}/{YYYY}/ &rarr; all NUMACs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Key Identifiers</h3>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+    <div style="background: #1e1e2e; border: 1px solid #333; border-radius: 8px; padding: 16px;">
+      <div style="font-weight: bold; color: #c084fc; margin-bottom: 4px;">NUMAC</div>
+      <div style="font-size: 13px; color: #ccc;">10-digit publication ID. Example: <code>2014003194</code></div>
+      <div style="font-size: 12px; color: #999; margin-top: 4px;">First 4 digits = submission year. Unique per publication.</div>
+    </div>
+    <div style="background: #1e1e2e; border: 1px solid #333; border-radius: 8px; padding: 16px;">
+      <div style="font-weight: bold; color: #c084fc; margin-bottom: 4px;">ELI URI</div>
+      <div style="font-size: 13px; color: #ccc;">Stable deep link. Type slug determines language.</div>
+      <div style="font-size: 12px; color: #999; margin-top: 4px;"><code>/eli/wet/...</code> = NL &nbsp; <code>/eli/loi/...</code> = FR</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Existing Open Source</h3>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px;">
+    <div style="background: #1e1e2e; border: 1px solid #333; border-radius: 8px; padding: 12px;">
+      <div style="font-weight: bold; color: #fbbf24;">OpenJustice be_law_tools</div>
+      <div style="color: #999;">Python scraper &rarr; Markdown. Semi-active (2022). Best starting reference.</div>
+    </div>
+    <div style="background: #1e1e2e; border: 1px solid #333; border-radius: 8px; padding: 12px;">
+      <div style="font-weight: bold; color: #fbbf24;">ETAAMB</div>
+      <div style="color: #999;">Active. Indexes Moniteur Belge. Has RSS feed + JSON-LD metadata.</div>
+    </div>
+    <div style="background: #1e1e2e; border: 1px solid #333; border-radius: 8px; padding: 12px;">
+      <div style="font-weight: bold; color: #fbbf24;">Legilibre / Archeo-Lex (France)</div>
+      <div style="color: #999;">Gold standard: French law &rarr; Git + Markdown with full version history.</div>
+    </div>
+    <div style="background: #1e1e2e; border: 1px solid #333; border-radius: 8px; padding: 12px;">
+      <div style="font-weight: bold; color: #fbbf24;">BetterJustel</div>
+      <div style="color: #999;">Browser extension enhancing Justel UI. Active (v0.4, 2026).</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Critical Discovery: No API Anywhere</h3>
+  <div style="background: #2d1a1a; border: 1px solid #7f1d1d; border-radius: 8px; padding: 16px; font-size: 13px; color: #fca5a5;">
+    <strong>No REST API, no RSS, no JSON, no XML, no SPARQL.</strong> Belgium only implements ELI Pillar 1 (URIs). All data access requires HTML scraping of ISO-8859-1 encoded pages. The HTML is legacy (single-line law text, &lt;BR&gt; tags, &lt;FONT&gt; elements). However, amendment annotations in Justel are structured enough to parse programmatically.
+    <br><br>
+    <strong>Silver lining:</strong> ETAAMB (openjustice.be) offers RSS and JSON-LD as a third-party layer. And the ELI listing endpoints (<code>/eli/{type}/{year}/</code>) are excellent for discovery.
+  </div>
+</div>
