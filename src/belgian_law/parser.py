@@ -25,6 +25,9 @@ _AMENDMENT_TITLE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
+_VAN_KRACHT_PATTERN = re.compile(r"Van kracht tot.*?(\d{2}-\d{2}-\d{4})", re.DOTALL)
+_ARCHIVE_HREF_PATTERN = re.compile(r"(?:amp;|[?&])arch=(\d+)")
+
 BASE_URL = "https://www.ejustice.just.fgov.be"
 
 _META_LABELS = {
@@ -357,6 +360,66 @@ def render_markdown(law: Law) -> str:
         parts.append(_render_article(article))
 
     return "\n".join(parts)
+
+
+def extract_version_count(html: bytes) -> int:
+    soup = BeautifulSoup(html, "lxml", from_encoding="iso-8859-1")
+    for a_tag in soup.find_all("a", href=re.compile(r"arch=")):
+        text = a_tag.get_text(strip=True)
+        m = re.search(r"(\d+)\s+gearchiveerde versies", text)
+        if m:
+            return int(m.group(1))
+    return 0
+
+
+def extract_cn(html: bytes) -> str:
+    soup = BeautifulSoup(html, "lxml", from_encoding="iso-8859-1")
+    plain_text = soup.find("div", class_="plain-text")
+    if not plain_text:
+        raise ValueError("Could not find plain-text div for CN extraction")
+    for p in plain_text.find_all("p"):
+        strong = p.find("strong")
+        if strong and "ossiernummer" in strong.get_text():
+            raw = p.get_text(strip=True)
+            dossier = raw.split(":")[-1].strip()
+            return dossier.replace("-", "").replace("/", "")
+    raise ValueError("Could not find Dossiernummer in HTML")
+
+
+def extract_version_dates(html: bytes) -> dict[int, date]:
+    soup = BeautifulSoup(html, "lxml", from_encoding="iso-8859-1")
+
+    wijziging_div = None
+    for div in soup.find_all("div", class_="box"):
+        h2 = div.find("h2")
+        if h2 and ("Wijziging" in h2.get_text() or "sw_roi" in str(h2.get("id", ""))):
+            wijziging_div = div
+            break
+
+    if not wijziging_div:
+        return {}
+
+    content = str(wijziging_div)
+    entries = re.split(r"_{10,}", content)
+
+    version_dates: dict[int, date] = {}
+
+    for entry in entries:
+        archive_links = _ARCHIVE_HREF_PATTERN.findall(entry)
+        if not archive_links:
+            continue
+        archive_version = int(archive_links[-1])
+
+        vk_dates = _VAN_KRACHT_PATTERN.findall(entry)
+        if not vk_dates:
+            continue
+        last_date_str = vk_dates[-1]
+        day, month, year = last_date_str.split("-")
+        vk_date = date(int(year), int(month), int(day))
+
+        version_dates[archive_version + 1] = vk_date
+
+    return version_dates
 
 
 def parse_law(html_nl: bytes, html_fr: bytes) -> Law:
