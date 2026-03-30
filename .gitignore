@@ -7,3 +7,6 @@ build/
 .superpowers/
 .pytest_cache/
 .jj/
+manifest.partial.jsonl
+manifest.jsonl
+manifest.progress

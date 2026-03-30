@@ -2,9 +2,9 @@
 
 ## VCS
 
-- This project uses **regular git**, NOT jj.
-- Use `git` commands directly for all version control operations.
-- This overrides the global CLAUDE.md instruction about jj.
+- This repo (`belgian-law/`): use **jj** as normal (follows global CLAUDE.md).
+- The data repo (`belgian-law-data/`): use **regular git** CLI directly.
+  The data repo is managed programmatically by the pipeline via GitPython.
 
 ## Project Structure
 
