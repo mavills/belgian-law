@@ -6,6 +6,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 import click
+from bs4 import BeautifulSoup
 
 from belgian_law.change_detector import parse_recently_consolidated, parse_year_listing
 from belgian_law.committer import LawCommitter, build_versioned_commit_message, read_state
@@ -229,14 +230,16 @@ def execute(manifest_path: Path, data_repo: Path) -> None:
 
 
 def _discover_law_metadata(scraper: JustelScraper, numac: str) -> tuple[str, int, str, str]:
-    """Fetch current page for a NUMAC and extract CN, version count, publication date, title."""
     url = f"{BASE_URL}/cgi_loi/article.pl?language=nl&lg_txt=n&numac_search={numac}&caller=eli"
     html_nl = scraper.fetch(url)
-    meta = extract_metadata(html_nl, language="nl")
     cn = extract_cn(html_nl)
     version_count = extract_version_count(html_nl)
-    pub_date = meta.date_publication.isoformat()
-    title = meta.title_nl
+    # Extract title and publication date directly from HTML to avoid law type detection failures on old compound titles
+    soup = BeautifulSoup(html_nl, "lxml", from_encoding="iso-8859-1")
+    meta_box = soup.find("div", id="list-title-1")
+    title_tag = meta_box.find("p", class_="list-item--title") if meta_box else None
+    title = title_tag.get_text(strip=True) if title_tag else ""
+    pub_date = _extract_promulgation_date(title) if title else date.today().isoformat()
     return cn, version_count, pub_date, title
 
 
