@@ -27,6 +27,31 @@ def build_year_listing_url(law_type: LawType, year: int, language: str = "nl") -
     return f"{BASE_URL}/eli/{slug}/{year}/"
 
 
+_LG_TXT_MAP = {"nl": "n", "fr": "f", "de": "d"}
+
+
+def build_archive_url(numac: str, cn: str, version: int, language: str) -> str:
+    lg_txt = _LG_TXT_MAP[language]
+    view_numac = f"{numac}nx{cn}nx{cn}{language}"
+    return (
+        f"{BASE_URL}/cgi_loi/article.pl?"
+        f"language={language}&arch={version:03d}&lg_txt={lg_txt}"
+        f"&numac_search={numac}&cn_search={cn}"
+        f"&caller=eli&view_numac={view_numac}"
+    )
+
+
+def build_current_page_url(numac: str, cn: str, language: str) -> str:
+    lg_txt = _LG_TXT_MAP[language]
+    view_numac = f"{numac}nx{cn}nx{cn}{language}"
+    return (
+        f"{BASE_URL}/cgi_loi/article.pl?"
+        f"language={language}&lg_txt={lg_txt}"
+        f"&numac_search={numac}&cn_search={cn}"
+        f"&caller=eli&view_numac={view_numac}"
+    )
+
+
 class JustelScraper:
     def __init__(self, rate_limit: float = 1.0):
         self._rate_limit = rate_limit
@@ -63,6 +88,14 @@ class JustelScraper:
 
     def fetch_year_listing(self, law_type: LawType, year: int) -> bytes:
         url = build_year_listing_url(law_type, year)
+        return self.fetch(url)
+
+    def fetch_archived_version(self, numac: str, cn: str, version: int, language: str) -> bytes:
+        url = build_archive_url(numac, cn, version, language)
+        return self.fetch(url)
+
+    def fetch_current_page_raw(self, numac: str, cn: str, language: str) -> bytes:
+        url = build_current_page_url(numac, cn, language)
         return self.fetch(url)
 
     def close(self) -> None:
