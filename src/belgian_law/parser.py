@@ -56,9 +56,9 @@ _DUTCH_MONTHS = {
 }
 
 _FRENCH_MONTHS = {
-    "janvier": 1, "février": 2, "mars": 3, "avril": 4,
-    "mai": 5, "juin": 6, "juillet": 7, "août": 8,
-    "septembre": 9, "octobre": 10, "novembre": 11, "décembre": 12,
+    "janvier": 1, "février": 2, "fevrier": 2, "mars": 3, "avril": 4,
+    "mai": 5, "juin": 6, "juillet": 7, "août": 8, "aout": 8,
+    "septembre": 9, "octobre": 10, "novembre": 11, "décembre": 12, "decembre": 12,
 }
 
 _ALL_MONTHS = {**_DUTCH_MONTHS, **_FRENCH_MONTHS}
@@ -66,12 +66,15 @@ _ALL_MONTHS = {**_DUTCH_MONTHS, **_FRENCH_MONTHS}
 
 def _parse_date_text(text: str) -> date:
     text = text.strip().replace("\xa0", " ")
-    parts = text.split()
-    if len(parts) != 3:
+    # Handle concatenated dates like "1 januari 202413 december 2025" — extract just the first
+    m = re.match(r"(\d{1,2})\s+(\w+)\s+(\d{4})", text)
+    if not m:
+        if text.lower() in ("onbepaald", "indéterminée", "indeterminee"):
+            return date(9999, 12, 31)
         raise ValueError(f"Cannot parse date: {text}")
-    day = int(parts[0])
-    month_name = parts[1].lower()
-    year = int(parts[2])
+    day = int(m.group(1))
+    month_name = m.group(2).lower()
+    year = int(m.group(3))
     month = _ALL_MONTHS.get(month_name)
     if month is None:
         raise ValueError(f"Unknown month: {month_name}")
@@ -95,6 +98,11 @@ def _detect_law_type_from_title(title_text: str) -> LawType:
     after_dash = title_text.split(" - ", 1)[-1].strip().lower() if " - " in title_text else title_text.lower()
     type_keywords = {
         "wet ": LawType.WET, "loi ": LawType.WET,
+        "programmawet": LawType.WET, "loi-programme": LawType.WET,
+        "financiewet": LawType.WET, "loi de finances": LawType.WET,
+        "herziening van": LawType.WET, "révision de": LawType.WET,
+        "bijzondere wet": LawType.WET, "loi spéciale": LawType.WET,
+        "wetboek": LawType.WET, "code ": LawType.WET,
         "koninklijk besluit": LawType.BESLUIT, "arrêté royal": LawType.BESLUIT,
         "ministerieel besluit": LawType.BESLUIT, "arrêté ministériel": LawType.BESLUIT,
         "besluit van de": LawType.BESLUIT, "arrêté du": LawType.BESLUIT,
