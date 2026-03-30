@@ -8,15 +8,20 @@ from pathlib import Path
 import click
 
 from belgian_law.change_detector import parse_recently_consolidated, parse_year_listing
-from belgian_law.committer import LawCommitter, read_state
-from belgian_law.models import LawType
+from belgian_law.committer import LawCommitter, build_versioned_commit_message, read_state
+from belgian_law.manifest import ManifestEntry, append_entries, finalize_manifest, load_discovered_numacs, mark_progress, read_manifest, read_progress
+from belgian_law.models import LawMetadata, LawType
 from belgian_law.parser import (
     _ALL_MONTHS,
     _detect_law_type_from_title,
+    extract_cn,
+    extract_metadata,
+    extract_version_count,
+    extract_version_dates,
     parse_law,
     render_markdown,
 )
-from belgian_law.scraper import JustelScraper
+from belgian_law.scraper import BASE_URL, JustelScraper
 
 logger = logging.getLogger(__name__)
 
@@ -116,6 +121,180 @@ def backfill(law_type: str, year: int, data_repo: Path) -> None:
                 logger.exception("Failed to process %s: %s", entry.numac, entry.title)
                 continue
     click.echo("Backfill complete.")
+
+
+TYPE_YEAR_RANGES = {
+    LawType.WET: (1836, 2025),
+    LawType.BESLUIT: (1930, 2025),
+    LawType.DECREET: (1972, 2025),
+    LawType.ORDONNANTIE: (1990, 2025),
+    LawType.GRONDWET: (1994, 1994),
+}
+
+
+@cli.command()
+@click.option("--output", type=click.Path(path_type=Path), default=Path("manifest.jsonl"),
+              help="Output path for the final sorted manifest.")
+@click.option("--type", "law_types", type=click.Choice([t.nl_slug for t in LawType], case_sensitive=False),
+              multiple=True, default=None, help="Law types to discover (default: all).")
+def discover(output: Path, law_types: tuple[str, ...]) -> None:
+    """Discover all laws and their versions, building a sorted manifest."""
+    partial_path = output.with_suffix(".partial.jsonl")
+    already_discovered = load_discovered_numacs(partial_path)
+
+    if already_discovered:
+        click.echo(f"Resuming — {len(already_discovered)} NUMACs already discovered.")
+
+    types_to_process = [LawType.from_slug(t) for t in law_types] if law_types else list(TYPE_YEAR_RANGES.keys())
+
+    with JustelScraper() as scraper:
+        for law_type in types_to_process:
+            start_year, end_year = TYPE_YEAR_RANGES[law_type]
+            click.echo(f"Discovering {law_type.nl_slug} ({start_year}-{end_year})...")
+
+            for year in range(start_year, end_year + 1):
+                try:
+                    html = scraper.fetch_year_listing(law_type, year)
+                except Exception:
+                    logger.exception("Failed to fetch year listing %s/%d", law_type.nl_slug, year)
+                    continue
+
+                entries = parse_year_listing(html)
+                click.echo(f"  {law_type.nl_slug}/{year}: {len(entries)} laws")
+
+                for entry in entries:
+                    if entry.numac in already_discovered:
+                        continue
+
+                    try:
+                        cn, version_count, pub_date, title = _discover_law_metadata(scraper, entry.numac)
+                        version_dates = {}
+                        if version_count > 0:
+                            arch_html = scraper.fetch_archived_version(entry.numac, cn, version_count, "nl")
+                            version_dates = extract_version_dates(arch_html)
+
+                        manifest_entries = _build_manifest_entries(
+                            entry.numac, law_type.nl_slug, cn, title, version_count, pub_date, version_dates,
+                        )
+                        append_entries(manifest_entries, partial_path)
+                        already_discovered.add(entry.numac)
+
+                    except Exception:
+                        logger.exception("Failed to discover %s", entry.numac)
+                        continue
+
+    click.echo("Finalizing manifest...")
+    finalize_manifest(partial_path, output)
+    final_entries = read_manifest(output)
+    click.echo(f"Manifest written: {len(final_entries)} entries → {output}")
+
+
+@cli.command()
+@click.option("--manifest", "manifest_path", type=click.Path(exists=True, path_type=Path),
+              required=True, help="Path to the sorted manifest.jsonl.")
+@click.option("--data-repo", type=click.Path(exists=True, path_type=Path),
+              required=True, help="Path to the data repository.")
+def execute(manifest_path: Path, data_repo: Path) -> None:
+    """Execute the historical backfill from a manifest."""
+    progress_path = manifest_path.with_suffix(".progress")
+    completed = read_progress(progress_path)
+
+    entries = read_manifest(manifest_path)
+    remaining = [e for e in entries if e.progress_key not in completed]
+
+    click.echo(f"Manifest: {len(entries)} total, {len(completed)} done, {len(remaining)} remaining.")
+
+    committer = LawCommitter(data_repo)
+
+    with JustelScraper() as scraper:
+        for i, entry in enumerate(remaining):
+            try:
+                html_nl, html_fr = _fetch_version(scraper, entry)
+                law = parse_law(html_nl, html_fr)
+                md = render_markdown(law)
+
+                msg = build_versioned_commit_message(law.metadata, entry.version, entry.total_versions)
+                _commit_with_message(committer, law.metadata, md, msg, entry.date)
+
+                mark_progress(progress_path, entry)
+
+                if (i + 1) % 100 == 0:
+                    click.echo(f"  Progress: {len(completed) + i + 1}/{len(entries)}")
+
+            except Exception:
+                logger.exception("Failed to process %s v%d", entry.numac, entry.version)
+                continue
+
+    click.echo("Execute complete.")
+
+
+def _discover_law_metadata(scraper: JustelScraper, numac: str) -> tuple[str, int, str, str]:
+    """Fetch current page for a NUMAC and extract CN, version count, publication date, title."""
+    url = f"{BASE_URL}/cgi_loi/article.pl?language=nl&lg_txt=n&numac_search={numac}&caller=eli"
+    html_nl = scraper.fetch(url)
+    meta = extract_metadata(html_nl, language="nl")
+    cn = extract_cn(html_nl)
+    version_count = extract_version_count(html_nl)
+    pub_date = meta.date_publication.isoformat()
+    title = meta.title_nl
+    return cn, version_count, pub_date, title
+
+
+def _build_manifest_entries(
+    numac: str, type_slug: str, cn: str, title: str,
+    version_count: int, pub_date: str, version_dates: dict[int, date],
+) -> list[ManifestEntry]:
+    promulgation_date = pub_date
+    entries = []
+
+    if version_count == 0:
+        entries.append(ManifestEntry(
+            date=date.fromisoformat(pub_date),
+            numac=numac, version=0, type=type_slug, cn=cn,
+            title=title, total_versions=0, promulgation_date=promulgation_date,
+        ))
+    else:
+        entries.append(ManifestEntry(
+            date=date.fromisoformat(pub_date),
+            numac=numac, version=1, type=type_slug, cn=cn,
+            title=title, total_versions=version_count, promulgation_date=promulgation_date,
+        ))
+        for v in range(2, version_count + 1):
+            v_date = version_dates.get(v, date.fromisoformat(pub_date))
+            entries.append(ManifestEntry(
+                date=v_date,
+                numac=numac, version=v, type=type_slug, cn=cn,
+                title=title, total_versions=version_count, promulgation_date=promulgation_date,
+            ))
+
+    return entries
+
+
+def _fetch_version(scraper: JustelScraper, entry: ManifestEntry) -> tuple[bytes, bytes]:
+    if entry.version == 0 or entry.version == entry.total_versions:
+        html_nl = scraper.fetch_current_page_raw(entry.numac, entry.cn, "nl")
+        html_fr = scraper.fetch_current_page_raw(entry.numac, entry.cn, "fr")
+    else:
+        html_nl = scraper.fetch_archived_version(entry.numac, entry.cn, entry.version, "nl")
+        html_fr = scraper.fetch_archived_version(entry.numac, entry.cn, entry.version, "fr")
+    return html_nl, html_fr
+
+
+def _commit_with_message(committer: LawCommitter, meta: LawMetadata, content: str, msg: str, commit_date_val: date) -> bool:
+    rel_path = meta.repo_path
+    file_path = committer._repo_path / rel_path
+    is_new = not file_path.exists()
+
+    if not is_new and file_path.read_text(encoding="utf-8") == content:
+        return False
+
+    file_path.parent.mkdir(parents=True, exist_ok=True)
+    file_path.write_text(content, encoding="utf-8")
+
+    committer._repo.index.add([rel_path])
+    date_dt = datetime(commit_date_val.year, commit_date_val.month, commit_date_val.day, 12, 0, 0, tzinfo=timezone.utc)
+    committer._repo.index.commit(msg, author_date=date_dt, commit_date=date_dt)
+    return True
 
 
 def _detect_type_from_title(title: str) -> LawType:

@@ -33,3 +33,18 @@ def test_backfill_help():
     assert result.exit_code == 0
     assert "--type" in result.output
     assert "--year" in result.output
+
+
+def test_discover_help():
+    runner = CliRunner()
+    result = runner.invoke(cli, ["discover", "--help"])
+    assert result.exit_code == 0
+    assert "--output" in result.output
+
+
+def test_execute_help():
+    runner = CliRunner()
+    result = runner.invoke(cli, ["execute", "--help"])
+    assert result.exit_code == 0
+    assert "--manifest" in result.output
+    assert "--data-repo" in result.output
