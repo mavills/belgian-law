@@ -7,6 +7,23 @@ from bs4 import BeautifulSoup
 
 from belgian_law.models import LawMetadata, LawType
 
+_ARTICLE_PATTERN = re.compile(
+    r"<[Aa]\s+[^>]*[Nn][Aa][Mm][Ee]=[\"']Art\.([^\"']+)[\"'][^>]*>.*?</[Aa]>"
+    r"(?:\s*<[Aa][^>]*>\s*(\S+)\s*</[Aa]>)?"
+    r"\.\s*(.*)",
+    re.IGNORECASE,
+)
+
+_HEADING_PATTERN = re.compile(
+    r"<[Aa]\s+[^>]*[Nn][Aa][Mm][Ee]=[\"']LNK(\d+)[\"'][^>]*>(.*?)</[Aa]>\s*-?\s*(.*)",
+    re.IGNORECASE,
+)
+
+_AMENDMENT_TITLE_PATTERN = re.compile(
+    r"title=[\"']([^\"']*(?:Inwerkingtreding|En vigueur)[^\"']*)[\"']",
+    re.IGNORECASE,
+)
+
 BASE_URL = "https://www.ejustice.just.fgov.be"
 
 _META_LABELS = {
@@ -139,3 +156,70 @@ def extract_metadata(html: bytes, language: str) -> LawMetadata:
         title_nl=title_text if language == "nl" else "",
         title_fr=title_text if language == "fr" else "",
     )
+
+
+def extract_text_blob(html: bytes) -> str:
+    soup = BeautifulSoup(html, "lxml", from_encoding="iso-8859-1")
+    text_div = soup.find("div", id="list-title-3")
+    if not text_div:
+        raise ValueError("Could not find text section (div#list-title-3)")
+    h2 = text_div.find("h2")
+    if h2:
+        h2.decompose()
+    return str(text_div)
+
+
+def _extract_amendments_from_line(line: str) -> list[str]:
+    return _AMENDMENT_TITLE_PATTERN.findall(line)
+
+
+def tokenize_text(blob: str) -> list[dict]:
+    lines = re.split(r"<BR\s*/?>", blob, flags=re.IGNORECASE)
+    tokens = []
+
+    for line in lines:
+        line_stripped = line.strip()
+        if not line_stripped:
+            continue
+
+        amendment_titles = _extract_amendments_from_line(line_stripped)
+
+        heading_match = _HEADING_PATTERN.search(line_stripped)
+        if heading_match:
+            heading_text = re.sub(
+                r"<[^>]+>", "", heading_match.group(2) + " - " + heading_match.group(3)
+            ).strip()
+            heading_text = heading_text.rstrip(" -").strip()
+            tokens.append({
+                "type": "heading",
+                "text": heading_text,
+                "anchor_id": heading_match.group(1),
+                "amendments": amendment_titles,
+            })
+            continue
+
+        article_match = _ARTICLE_PATTERN.search(line_stripped)
+        if article_match:
+            art_number = article_match.group(1)
+            art_number = re.sub(r"[\"'].*", "", art_number)
+            text_content = article_match.group(3) or ""
+            text_content = re.sub(r"<[^>]+>", "", text_content).strip()
+            text_content = text_content.replace("&nbsp;", " ").strip()
+            tokens.append({
+                "type": "article",
+                "number": art_number,
+                "text": text_content,
+                "amendments": amendment_titles,
+            })
+            continue
+
+        clean_text = re.sub(r"<[^>]+>", "", line_stripped)
+        clean_text = clean_text.replace("&nbsp;", " ").strip()
+        if clean_text:
+            tokens.append({
+                "type": "text",
+                "text": clean_text,
+                "amendments": amendment_titles,
+            })
+
+    return tokens
