@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import git
@@ -35,6 +35,24 @@ def build_commit_message(meta: LawMetadata, is_new: bool) -> str:
     return "\n".join(lines)
 
 
+def build_versioned_commit_message(meta: LawMetadata, version: int, total_versions: int) -> str:
+    is_new = version <= 1
+    verb = "Import" if is_new else "Update"
+    title = meta.title_nl or meta.title_fr
+
+    version_suffix = ""
+    if total_versions > 0:
+        version_suffix = f" (v{version}/{total_versions})"
+
+    lines = [f"{verb} {title}{version_suffix}"]
+    lines.append("")
+    lines.append(f"NUMAC: {meta.numac}")
+    lines.append(f"ELI (NL): {BASE_ELI}{meta.eli_nl}")
+    lines.append(f"ELI (FR): {BASE_ELI}{meta.eli_fr}")
+
+    return "\n".join(lines)
+
+
 def read_state(path: Path) -> dict:
     if path.exists():
         return json.loads(path.read_text())
@@ -54,7 +72,7 @@ class LawCommitter:
         self._repo_path = Path(data_repo_path)
         self._repo = git.Repo(self._repo_path)
 
-    def commit_law(self, meta: LawMetadata, content: str) -> bool:
+    def commit_law(self, meta: LawMetadata, content: str, commit_date: date | None = None) -> bool:
         rel_path = meta.repo_path
         file_path = self._repo_path / rel_path
         is_new = not file_path.exists()
@@ -68,7 +86,13 @@ class LawCommitter:
 
         self._repo.index.add([rel_path])
         msg = build_commit_message(meta, is_new=is_new)
-        self._repo.index.commit(msg)
+
+        if commit_date:
+            commit_dt = datetime(commit_date.year, commit_date.month, commit_date.day, 12, 0, 0, tzinfo=timezone.utc)
+            self._repo.index.commit(msg, author_date=commit_dt, commit_date=commit_dt)
+        else:
+            self._repo.index.commit(msg)
+
         logger.info("Committed %s (%s)", meta.numac, "new" if is_new else "updated")
         return True
 
