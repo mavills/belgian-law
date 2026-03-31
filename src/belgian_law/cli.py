@@ -17,6 +17,8 @@ from belgian_law.parser import (
     _detect_law_type_from_title,
     extract_cn,
     extract_metadata,
+    extract_parliamentary_ref,
+    extract_signatories,
     extract_version_count,
     extract_version_dates,
     parse_law,
@@ -220,7 +222,15 @@ def execute(manifest_path: Path, data_repo: Path, cache_dir: Path | None) -> Non
                 law = parse_law(html_nl, html_fr)
                 md = render_markdown(law)
 
-                msg = build_versioned_commit_message(law.metadata, entry.version, entry.total_versions)
+                signatories = extract_signatories(html_nl)
+                parl_ref = extract_parliamentary_ref(html_nl)
+
+                msg = build_versioned_commit_message(
+                    law.metadata, entry.version, entry.total_versions,
+                    signatories=signatories,
+                    dossier=parl_ref,
+                    source=law.metadata.source,
+                )
                 _commit_with_message(committer, law.metadata, md, msg, entry.date)
 
                 mark_progress(progress_path, entry)
