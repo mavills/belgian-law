@@ -35,7 +35,14 @@ def build_commit_message(meta: LawMetadata, is_new: bool) -> str:
     return "\n".join(lines)
 
 
-def build_versioned_commit_message(meta: LawMetadata, version: int, total_versions: int) -> str:
+def build_versioned_commit_message(
+    meta: LawMetadata,
+    version: int,
+    total_versions: int,
+    signatories: list[tuple[str, str]] | None = None,
+    dossier: str | None = None,
+    source: str | None = None,
+) -> str:
     is_new = version <= 1
     verb = "Import" if is_new else "Update"
     title = meta.title_nl or meta.title_fr
@@ -49,6 +56,13 @@ def build_versioned_commit_message(meta: LawMetadata, version: int, total_versio
     lines.append(f"NUMAC: {meta.numac}")
     lines.append(f"ELI (NL): {BASE_ELI}{meta.eli_nl}")
     lines.append(f"ELI (FR): {BASE_ELI}{meta.eli_fr}")
+    if dossier:
+        lines.append(f"Dossier: {dossier}")
+    if source:
+        lines.append(f"Source: {source}")
+    if signatories:
+        for name, role in signatories:
+            lines.append(f"Signed-off-by: {name} <{role}>")
 
     return "\n".join(lines)
 
