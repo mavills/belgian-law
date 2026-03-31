@@ -6,9 +6,16 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 import click
+import git as gitmodule
 from bs4 import BeautifulSoup
 
 from belgian_law.change_detector import parse_recently_consolidated, parse_year_listing
+from belgian_law.enrichment import (
+    download_votes_parquet,
+    fetch_thundr_votes,
+    load_votes_parquet,
+    match_dossier_ref,
+)
 from belgian_law.committer import LawCommitter, build_versioned_commit_message, read_state
 from belgian_law.manifest import ManifestEntry, append_entries, finalize_manifest, load_discovered_numacs, mark_progress, read_manifest, read_progress
 from belgian_law.models import LawMetadata, LawType
@@ -243,6 +250,63 @@ def execute(manifest_path: Path, data_repo: Path, cache_dir: Path | None) -> Non
                 continue
 
     click.echo("Execute complete.")
+
+
+@cli.command()
+@click.option("--data-repo", type=click.Path(exists=True, path_type=Path),
+              required=True, help="Path to the data repository.")
+@click.option("--cache-dir", type=click.Path(path_type=Path), default=Path(".cache"),
+              help="Cache directory for vote data downloads.")
+def enrich(data_repo: Path, cache_dir: Path) -> None:
+    """Enrich commits with parliamentary vote data as git notes."""
+    repo = gitmodule.Repo(data_repo)
+
+    click.echo("Loading vote datasets...")
+    vote_data: dict[int, dict] = {}
+
+    try:
+        parquet_path = download_votes_parquet(cache_dir)
+        parquet_votes = load_votes_parquet(parquet_path)
+        vote_data.update(parquet_votes)
+        click.echo("  Legislature 56: loaded from zijwerkenvooru.be")
+    except Exception:
+        logger.warning("Could not load zijwerkenvooru.be parquet (may not be accessible)")
+
+    for leg in range(52, 56):
+        try:
+            thundr_votes = fetch_thundr_votes(leg, cache_dir)
+            vote_data[leg] = thundr_votes
+            click.echo(f"  Legislature {leg}: {len(thundr_votes)} vote records from parlement.thundr.be")
+        except Exception:
+            logger.warning("Failed to load thundr.be data for legislature %d", leg)
+
+    click.echo("Walking commits...")
+    matched = 0
+    skipped = 0
+
+    for commit in repo.iter_commits():
+        dossier_line = None
+        for line in commit.message.split("\n"):
+            if line.startswith("Dossier: "):
+                dossier_line = line[len("Dossier: "):].strip()
+                break
+
+        if not dossier_line:
+            skipped += 1
+            continue
+
+        vote = match_dossier_ref(dossier_line, vote_data)
+        if not vote:
+            skipped += 1
+            continue
+
+        try:
+            repo.git.notes("--ref=votes", "add", "-f", "-m", vote.to_json(), commit.hexsha)
+            matched += 1
+        except Exception:
+            logger.exception("Failed to add note for %s", commit.hexsha)
+
+    click.echo(f"Enrichment complete: {matched} commits enriched, {skipped} skipped.")
 
 
 def _discover_law_metadata(scraper: JustelScraper, numac: str) -> tuple[str, int, str, str]:

@@ -48,3 +48,11 @@ def test_execute_help():
     assert result.exit_code == 0
     assert "--manifest" in result.output
     assert "--data-repo" in result.output
+
+
+def test_enrich_help():
+    runner = CliRunner()
+    result = runner.invoke(cli, ["enrich", "--help"])
+    assert result.exit_code == 0
+    assert "--data-repo" in result.output
+    assert "--cache-dir" in result.output
