@@ -49,6 +49,15 @@ _META_LABELS = {
     },
 }
 
+_MINISTER_PATTERN = re.compile(
+    r"(?:De|Het)\s+((?:Minister|Staatssecretaris)\s+(?:van|voor)\s+[^,]+),",
+    re.IGNORECASE,
+)
+
+_KING_NAMES = {"FILIP", "PHILIPPE", "ALBERT", "BOUDEWIJN", "BAUDOUIN", "LEOPOLD"}
+
+_DOSSIER_REF_PATTERN = re.compile(r"(?:Stukken?\s*:\s*)(\d{2}-\d{4})")
+
 _DUTCH_MONTHS = {
     "januari": 1, "februari": 2, "maart": 3, "april": 4,
     "mei": 5, "juni": 6, "juli": 7, "augustus": 8,
@@ -437,6 +446,48 @@ def extract_version_dates(html: bytes) -> dict[int, date]:
         version_dates[archive_version + 1] = vk_date
 
     return version_dates
+
+
+def extract_signatories(html: bytes) -> list[tuple[str, str]]:
+    soup = BeautifulSoup(html, "lxml", from_encoding="iso-8859-1")
+    sign_div = soup.find("div", id="list-title-sw_sign")
+    if not sign_div:
+        return []
+
+    lines = [
+        line.strip()
+        for line in sign_div.get_text(separator="\n").splitlines()
+        if line.strip()
+    ]
+
+    signatories: list[tuple[str, str]] = []
+    current_role: str | None = None
+
+    for line in lines:
+        minister_match = _MINISTER_PATTERN.search(line)
+        if minister_match:
+            current_role = minister_match.group(1)
+            continue
+
+        if current_role and line and line[0].isupper() and line.upper() not in _KING_NAMES:
+            cleaned = line.rstrip(".")
+            if cleaned and not cleaned.startswith(("Van ", "Met ", "Kondigen", "Gegeven", "Handtekening")):
+                signatories.append((cleaned, current_role))
+                current_role = None
+
+    return signatories
+
+
+def extract_parliamentary_ref(html: bytes) -> str | None:
+    soup = BeautifulSoup(html, "lxml", from_encoding="iso-8859-1")
+    parl_div = soup.find("div", id="list-title-sw_t")
+    if not parl_div:
+        return None
+    text = parl_div.get_text()
+    m = _DOSSIER_REF_PATTERN.search(text)
+    if m:
+        return m.group(1)
+    return None
 
 
 def parse_law(html_nl: bytes, html_fr: bytes) -> Law:
